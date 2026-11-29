@@ -69,6 +69,7 @@ Son komut düz zemin, engel, dar geçit, eğim, eksik/belirsiz yükseklik ve sab
 - [Veri kaynakları](data/SOURCES.md)
 - [Modeller](models/README.md)
 - [Model eğitimi ve yöntem karşılaştırması](docs/MODEL_EGITIMI.md)
+- [Doğal arazi drone verisiyle değerlendirme](docs/DOGAL_ARAZI_DOGRULAMA.md)
 
 Büyük veri dosyaları, model ağırlıkları ve üretilen çıktılar depoya eklenmez.
 
@@ -141,5 +142,6 @@ The final command checks 12 scenarios covering flat terrain, obstacles, narrow p
 - [Data sources (Turkish)](data/SOURCES.md)
 - [Models (Turkish)](models/README.md)
 - [Model training and method comparison (Turkish)](docs/MODEL_EGITIMI.md)
+- [Natural-terrain aerial evaluation (Turkish)](docs/DOGAL_ARAZI_DOGRULAMA.md)
 
 Large datasets, model weights, and generated outputs are not included in the repository.

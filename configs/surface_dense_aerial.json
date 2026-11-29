@@ -1,0 +1,9 @@
+{
+  "surface": {
+    "model_path": "outputs/dense_aerial_joint/surface_dense.pth",
+    "encoder_path": "models/resnet18-f37072fd.pth",
+    "threshold": 0.9,
+    "grid_step": 4,
+    "expected_viewpoint": "aerial"
+  }
+}

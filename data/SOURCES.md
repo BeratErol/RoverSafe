@@ -20,3 +20,6 @@ Potsdam verisinin kaynak atfı ISPRS / BSF Swissphoto'dur. AeroScapes indirme ar
 Potsdam araçları resmî paylaşımın doğrudan arşiv bağlantısını `--archive-url` ile alır. Gerekli bağımlılıklar `requirements-data.txt` içindedir.
 
 Görüntüler, videolar ve büyük raster dosyaları `data/datasets/`, `data/images/` ve `data/videos/` altında yerel olarak tutulur. Depoda kaynak bilgileri, manifestler ve sentetik örnek bulunur. Sınıf etiketleri, fiziksel geçilebilirlik ölçümü değildir.
+
+
+AGT-CV doğal arazi drone verisi resmî üniversite arşivinden seçili üyeler olarak hazırlanır. Veri ayrımı, anotasyon politikası, indirme araçları ve sınırlar [doğal arazi doğrulama belgesindedir](../docs/DOGAL_ARAZI_DOGRULAMA.md).
