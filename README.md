@@ -1,26 +1,31 @@
 # RoverSafe
 
-[Türkçe](#türkçe) | [English](#english)
+[TÃ¼rkÃ§e](#tÃ¼rkÃ§e) | [English](#english)
 
-## Türkçe
+## TÃ¼rkÃ§e
 
-RoverSafe, drone ve İHA görüntülerinden rover için uygun başlangıç alanları belirleyen Python tabanlı bir arazi analiz uygulamasıdır. Görüntü özelliklerini, kullanılabilir alanı ve engelleri değerlendirerek aday bölgeleri sıralar ve sonuçları görselleştirir.
+RoverSafe, drone ve Ä°HA gÃ¶rÃ¼ntÃ¼lerinden rover iÃ§in uygun baÅŸlangÄ±Ã§ alanlarÄ± belirleyen Python tabanlÄ± bir arazi analiz uygulamasÄ±dÄ±r. GÃ¶rÃ¼ntÃ¼ Ã¶zelliklerini, kullanÄ±labilir alanÄ± ve engelleri deÄŸerlendirerek aday bÃ¶lgeleri sÄ±ralar ve sonuÃ§larÄ± gÃ¶rselleÅŸtirir.
 
-### Özellikler
+### Ã–zellikler
 
-- Görüntü ve kayıtlı video işleme
-- Aynı video üzerinde tekrarlı performans ölçümü ve HTML raporu
-- Gürültü azaltma, kontrast iyileştirme ve kenar/doku analizi
-- Rover ayak izi ve çevre payına göre aday alan belirleme
-- YOLO ile isteğe bağlı nesne tespiti
-- Öğrenilmiş yüzey modeliyle zemin ayrımı
-- Çok ölçekli özellikler ve ResNet18 tabanlı yoğun hava modeli
-- Yükseklik haritasıyla eğim, pürüzlülük ve yerel yükseklik aralığı analizi
-- İzinli bölgede alan seçimi veya sabit başlangıç noktasını değerlendirme
-- Çıkış noktasına rota oluşturma
-- Yapılandırılabilir parametreler ve yöntem karşılaştırmaları
+- GÃ¶rÃ¼ntÃ¼ ve kayÄ±tlÄ± video iÅŸleme
+- GÃ¼rÃ¼ltÃ¼ azaltma, kontrast iyileÅŸtirme ve kenar/doku analizi
+- Rover ayak izi ve Ã§evre payÄ±na gÃ¶re aday alan belirleme
+- YOLO ile isteÄŸe baÄŸlÄ± nesne tespiti
+- Ã–ÄŸrenilmiÅŸ yÃ¼zey modeliyle zemin ayrÄ±mÄ±
+- YÃ¼kseklik haritasÄ±yla eÄŸim, pÃ¼rÃ¼zlÃ¼lÃ¼k ve yerel yÃ¼kseklik aralÄ±ÄŸÄ± analizi
+- Ä°zinli bÃ¶lgede alan seÃ§imi veya sabit baÅŸlangÄ±Ã§ noktasÄ±nÄ± deÄŸerlendirme
+- Ã‡Ä±kÄ±ÅŸ noktasÄ±na rota oluÅŸturma
+- BaÅŸlangÄ±Ã§â€“Ã§Ä±kÄ±ÅŸ arasÄ±nda asgari mesafe koÅŸulu ve ayak izi Ã¼zerinden ret gerekÃ§eleri
+- En kÄ±sa veya arazi maliyetini dikkate alan rota seÃ§imi
+- GeoJSON ve GeoTIFF dÄ±ÅŸa aktarÄ±mÄ±, girdi dosyalarÄ±nÄ±n SHA-256 kayÄ±tlarÄ±
+- Ä°nternetsiz metre tabanlÄ± demo ve 12 gÃ¶rev senaryosuyla doÄŸrulama
+- AynÄ± gÃ¶revde farklÄ± yÃ¶ntemleri toplu karÅŸÄ±laÅŸtÄ±rma ve ayak izi/rota etiket analizi
+- YapÄ±landÄ±rÄ±labilir parametreler ve yÃ¶ntem karÅŸÄ±laÅŸtÄ±rmalarÄ±
 
-RGB görüntüler görsel ön eleme için kullanılır. Metre tabanlı değerlendirme, görüntüyle aynı ızgarada yükseklik verisi gerektirir. Rover boyutları ve hareket sınırları ayarlardan belirlenir.
+RGB gÃ¶rÃ¼ntÃ¼ler gÃ¶rsel Ã¶n eleme iÃ§in kullanÄ±lÄ±r. Metre tabanlÄ± deÄŸerlendirme, gÃ¶rÃ¼ntÃ¼yle aynÄ± Ä±zgarada yÃ¼kseklik verisi gerektirir. Rover boyutlarÄ± ve hareket sÄ±nÄ±rlarÄ± ayarlardan belirlenir.
+
+YayÄ±mlanmÄ±ÅŸ Husky A200 boyutlarÄ± iÃ§in referans profil bulunur. Hareket sÄ±nÄ±rlarÄ± proje varsayÄ±mlarÄ±dÄ±r. Yer kamerasÄ± baÄŸlam modeli ayrÄ± sekanslarda, yoÄŸun hava modeli ayrÄ± Potsdam karosunda test edildi. DoÄŸal arazi hava deÄŸerlendirmesinde AGT-CV kayÄ±tlarÄ± kullanÄ±lÄ±r. BaÅŸarÄ± kapsamÄ± ve kabul sonuÃ§larÄ± doÄŸrulama belgelerinde ayrÄ± gÃ¶sterilir. Fiziksel saha doÄŸrulamasÄ± yapÄ±lmadÄ±. YarÄ±ÅŸma gÃ¶revi ve sÃ¼rÃ¼mÃ¼ denetlenir; bu denetim organizatÃ¶r onayÄ± deÄŸildir.
 
 ### Kurulum
 
@@ -31,47 +36,61 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Hızlı başlangıç
+### HÄ±zlÄ± baÅŸlangÄ±Ã§
 
-Depodaki örnek görüntüyü analiz etmek için:
+Depodaki Ã¶rnek gÃ¶rÃ¼ntÃ¼yÃ¼ analiz etmek iÃ§in:
 
 ```powershell
 .\.venv\Scripts\python.exe main.py data/samples/synthetic_terrain.png --score --output-dir outputs/demo
 ```
 
-Sonuçlar `outputs/demo/` klasörüne kaydedilir.
+SonuÃ§lar `outputs/demo/` klasÃ¶rÃ¼ne kaydedilir.
 
-Model veya veri indirmeden metre tabanlı sentetik örnek çalıştırmak için:
+Metre tabanlÄ± Ã¶rnek iÃ§in (model veya veri indirmeden):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
 .\.venv\Scripts\python.exe scripts/create_start_area_sample.py --output-dir outputs/sample_inputs
 .\.venv\Scripts\python.exe main.py start-area --manifest outputs/sample_inputs/manifest.json --output-dir outputs/sample_result
-.\.venv\Scripts\python.exe scripts/verify_start_area.py --output-dir outputs/acceptance
 ```
 
-Son komut düz zemin, engel, dar geçit, eğim, eksik/belirsiz yükseklik ve sabit başlangıç dahil 12 senaryoyu denetler; JSON, CSV ve Markdown özeti üretir. Her çalıştırmada yeni veya boş çıktı klasörü kullanın. Bu sentetik kontroller yazılım davranışını sınar; gerçek arazi algılamasını veya fiziksel emniyeti doğrulamaz.
+Bu Ã¶rnek sentetiktir. GerÃ§ek arazi algÄ±lama baÅŸarÄ±sÄ±nÄ± Ã¶lÃ§mez.
 
-### Proje yapısı
+Rota yÃ¶ntemlerini karÅŸÄ±laÅŸtÄ±ran ve 12 kabul senaryosunu Ã§alÄ±ÅŸtÄ±ran tam demo:
 
-| Klasör | İçerik |
+```powershell
+.\.venv\Scripts\python.exe scripts/run_demo.py --output-dir outputs/complete_demo
+```
+
+GÃ¶rsel rapor `outputs/complete_demo/routing/report.html` yolundadÄ±r.
+
+### Proje yapÄ±sÄ±
+
+| KlasÃ¶r | Ä°Ã§erik |
 | --- | --- |
-| `configs/` | İşlem ve deney ayarları |
-| `data/` | Örnek görüntü, veri kaynakları ve manifestler |
-| `models/` | Model açıklamaları ve eğitim kayıtları |
-| `scripts/` | Veri hazırlama, eğitim ve deney araçları |
+| `configs/` | Ä°ÅŸlem ve deney ayarlarÄ± |
+| `data/` | Ã–rnek gÃ¶rÃ¼ntÃ¼, veri kaynaklarÄ± ve manifestler |
+| `models/` | Model aÃ§Ä±klamalarÄ± ve eÄŸitim kayÄ±tlarÄ± |
+| `scripts/` | Veri hazÄ±rlama, eÄŸitim ve deney araÃ§larÄ± |
 | `tests/` | Otomatik testler |
-| `outputs/` | Çalıştırma çıktıları |
+| `outputs/` | Ã‡alÄ±ÅŸtÄ±rma Ã§Ä±ktÄ±larÄ± |
 
-### Dokümantasyon
+### DokÃ¼mantasyon
 
-- [Kullanım ve çalışma seçenekleri](docs/KULLANIM.md)
-- [Veri kaynakları](data/SOURCES.md)
+- [KullanÄ±m ve Ã§alÄ±ÅŸma seÃ§enekleri](docs/KULLANIM.md)
+- [GeliÅŸtirme planÄ± ve tamamlanma Ã¶lÃ§Ã¼tleri](docs/GELISTIRME_PLANI.md)
+- [AÃ§Ä±k rover projeleri ve tasarÄ±m kararlarÄ±](docs/ARASTIRMA_VE_TASARIM.md)
+- [Veri kaynaklarÄ±](data/SOURCES.md)
 - [Modeller](models/README.md)
 - [Model eğitimi ve yöntem karşılaştırması](docs/MODEL_EGITIMI.md)
 - [Doğal arazi drone verisiyle değerlendirme](docs/DOGAL_ARAZI_DOGRULAMA.md)
+- [Model doÄŸrulama ve deney sonuÃ§larÄ±](docs/MODEL_DOGRULAMA.md)
+- [YarÄ±ÅŸma kapsamÄ± ve referans rover](docs/YARISMA_UYUMU.md)
+- [Hava modeli ve gerÃ§ek veriyle uÃ§tan uca doÄŸrulama](docs/HAVA_DOGRULAMA.md)
+- [SonuÃ§ raporu, performans ve teslim kontrolÃ¼](docs/SONUC_RAPORU.md)
+- [Sunum metni ve demo akÄ±ÅŸÄ±](docs/SUNUM.md)
 
-Büyük veri dosyaları, model ağırlıkları ve üretilen çıktılar depoya eklenmez.
+BÃ¼yÃ¼k veri dosyalarÄ±, model aÄŸÄ±rlÄ±klarÄ± ve Ã¼retilen Ã§Ä±ktÄ±lar depoya eklenmez.
 
 ---
 
@@ -82,18 +101,23 @@ RoverSafe is a Python-based terrain analysis application that identifies suitabl
 ### Features
 
 - Image and recorded video processing
-- Repeated performance measurements on the same video with HTML reports
 - Noise reduction, contrast enhancement, and edge/texture analysis
 - Candidate region extraction based on rover footprint and clearance margin
 - Optional object detection with YOLO
 - Ground classification using a trained surface model
-- Multiscale features and a ResNet18-based dense aerial model
 - Slope, roughness, and local height range analysis from elevation maps
 - Site selection within an allowed region or assessment of a fixed starting point
 - Route generation to an exit point
+- Minimum start-to-exit separation and footprint-based rejection diagnostics
+- Shortest-path or terrain-cost-aware routing
+- GeoJSON and GeoTIFF export with SHA-256 input fingerprints
+- An offline metric demo and verification across 12 mission scenarios
+- Batch comparison of methods on matching missions with footprint and route label analysis
 - Configurable parameters and method comparisons
 
 RGB imagery is used for visual screening. Metric assessment requires elevation data aligned to the same grid as the image. Rover dimensions and mobility limits are configurable.
+
+A reference profile uses published Husky A200 dimensions; mobility limits remain project assumptions. The ground-camera context model was tested on separate sequences, and the dense aerial model on a separate Potsdam tile. Natural-terrain aerial evaluation uses AGT-CV recordings. Validation documents report the scope and acceptance results separately. Physical field validation has not been performed. Competition task and version checks do not constitute organizer approval.
 
 ### Installation
 
@@ -114,16 +138,23 @@ Analyze the sample image included in the repository:
 
 Results are saved to `outputs/demo/`.
 
-Run a metric synthetic example without downloading models or datasets:
+Run the metric example without downloading models or datasets:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
 .\.venv\Scripts\python.exe scripts/create_start_area_sample.py --output-dir outputs/sample_inputs
 .\.venv\Scripts\python.exe main.py start-area --manifest outputs/sample_inputs/manifest.json --output-dir outputs/sample_result
-.\.venv\Scripts\python.exe scripts/verify_start_area.py --output-dir outputs/acceptance
 ```
 
-The final command checks 12 scenarios covering flat terrain, obstacles, narrow passages, slopes, missing/uncertain elevation, and fixed starts; it writes JSON, CSV, and Markdown summaries. Use a new or empty output directory for each run. These synthetic checks verify software behavior, not real terrain perception or physical safety.
+This example is synthetic. It does not measure real terrain perception accuracy.
+
+Run the complete demo to compare routing methods and execute 12 acceptance scenarios:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_demo.py --output-dir outputs/complete_demo
+```
+
+The visual report is saved to `outputs/complete_demo/routing/report.html`.
 
 ### Project structure
 
@@ -139,9 +170,16 @@ The final command checks 12 scenarios covering flat terrain, obstacles, narrow p
 ### Documentation
 
 - [Usage and options (Turkish)](docs/KULLANIM.md)
+- [Development plan and completion criteria (Turkish)](docs/GELISTIRME_PLANI.md)
+- [Open rover projects and design decisions (Turkish)](docs/ARASTIRMA_VE_TASARIM.md)
 - [Data sources (Turkish)](data/SOURCES.md)
 - [Models (Turkish)](models/README.md)
 - [Model training and method comparison (Turkish)](docs/MODEL_EGITIMI.md)
 - [Natural-terrain aerial evaluation (Turkish)](docs/DOGAL_ARAZI_DOGRULAMA.md)
+- [Model validation and experimental results (Turkish)](docs/MODEL_DOGRULAMA.md)
+- [Competition scope and reference rover (Turkish)](docs/YARISMA_UYUMU.md)
+- [Aerial models and real-data end-to-end validation (Turkish)](docs/HAVA_DOGRULAMA.md)
+- [Results, performance and delivery checks (Turkish)](docs/SONUC_RAPORU.md)
+- [Presentation notes and demo sequence (Turkish)](docs/SUNUM.md)
 
 Large datasets, model weights, and generated outputs are not included in the repository.

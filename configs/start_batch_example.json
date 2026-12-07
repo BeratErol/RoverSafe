@@ -1,0 +1,12 @@
+{
+  "description": "Offline synthetic example. Prepare outputs/sample_inputs before running this protocol.",
+  "cases": [
+    {
+      "id": "sample_reference",
+      "mission_id": "sample",
+      "method": "reference",
+      "manifest": "../outputs/sample_inputs/manifest.json",
+      "reference_mask": "../outputs/sample_inputs/ground_mask.tif"
+    }
+  ]
+}

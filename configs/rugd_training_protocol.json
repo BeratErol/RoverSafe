@@ -1,0 +1,8 @@
+{
+  "development": ["trail", "trail-3", "trail-4"],
+  "validation": ["trail-5", "trail-6"],
+  "test": ["trail-7", "trail-9", "village"],
+  "frames_per_sequence": {"development": 12, "validation": 8, "test": 8},
+  "excluded_seen_sequences": ["creek", "park-1", "park-2", "park-8"],
+  "interpretation": "Sequence holdout from a ground-camera dataset, not independent flight/site or metric safety validation. Previously inspected external sequences are excluded."
+}

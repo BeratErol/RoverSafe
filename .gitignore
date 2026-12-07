@@ -3,6 +3,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.cache/
 .idea/
 .vscode/
 outputs/*
@@ -13,6 +14,8 @@ data/videos/*
 !data/videos/.gitkeep
 *.pt
 *.pt.part
+*.pth
+*.pth.part
 data/datasets/
 reports/runs/
 *.mp4
@@ -24,6 +27,13 @@ reports/runs/
 /PROJE_PLANI.md
 /docs/*
 !/docs/KULLANIM.md
+!/docs/GELISTIRME_PLANI.md
+!/docs/ARASTIRMA_VE_TASARIM.md
+!/docs/YARISMA_UYUMU.md
+!/docs/MODEL_DOGRULAMA.md
+!/docs/HAVA_DOGRULAMA.md
+!/docs/SONUC_RAPORU.md
+!/docs/SUNUM.md
 /reports/*
 !/reports/.gitkeep
 

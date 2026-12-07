@@ -16,6 +16,7 @@ from start_area_perception import estimate_surfaces
 from obstacle_detection import ObstacleDetectionError
 from start_area_export import EXPORT_ARTIFACTS, export_decision, fingerprint_inputs
 from route_cost import RoutingConfig
+from competition_context import CompetitionContext,assess_context
 
 
 OUTPUT_ARTIFACTS = ('maps.npz','elevation_quality.npz','perception.npz','selection.png', *EXPORT_ARTIFACTS)
@@ -47,6 +48,7 @@ def _run(manifest_path, output_dir):
         raise ValueError('Çıktı dosyası bir giriş dosyasıyla çakışıyor; farklı çıktı klasörü seçin.')
     profile = RoverProfile(**spec.get('rover', {}))
     mission = MissionConfig(**spec['mission'])
+    competition = assess_context(CompetitionContext(**spec.get('competition_context',{})),mission)
     routing = RoutingConfig(**spec.get('routing',{}))
     terrain = analyze_elevation(data.elevation, data.dx, data.dy, spec.get('window_size', 5),
                                 quality_mask=data.elevation_validity,error_bound_m=data.elevation_error_bound_m)
@@ -59,6 +61,7 @@ def _run(manifest_path, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     report = {'report_type':'roversafe_start_area_v1','status': result.status, 'best': result.best, 'artifacts_valid':True, 'rover': asdict(profile),
               'mission': asdict(mission), 'crs': data.crs.to_string(),
+              'competition_context':competition,
               'routing':{**asdict(routing),'cost_meaning':'Distance weighted by terrain severity and obstacle proximity; not energy or safety probability.',
                          'terrain_components':{'slope':.5,'roughness':.3,'local_step':.2},
                          'site_selection':'Site ranking is independent of route cost; routing optimizes the route from the selected site.'},

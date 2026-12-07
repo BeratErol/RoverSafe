@@ -1,0 +1,82 @@
+{
+  "description": "Whole-crop start-region demonstration with the same RGB-selected fixed exits. This is a different mission from the constrained-zone benchmark; no rover limits or exits are changed, and no feasible component is used to select the exit.",
+  "tile": "5_11",
+  "missions": [
+    {
+      "id": "north_road",
+      "crop_xywh": [
+        2400,
+        1200,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        0,
+        0,
+        1200,
+        1200
+      ],
+      "exit_pixel": [
+        950,
+        280
+      ]
+    },
+    {
+      "id": "central_walkway",
+      "crop_xywh": [
+        2400,
+        1800,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        0,
+        0,
+        1200,
+        1200
+      ],
+      "exit_pixel": [
+        950,
+        160
+      ]
+    },
+    {
+      "id": "west_road",
+      "crop_xywh": [
+        0,
+        2400,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        0,
+        0,
+        1200,
+        1200
+      ],
+      "exit_pixel": [
+        480,
+        900
+      ]
+    },
+    {
+      "id": "south_road",
+      "crop_xywh": [
+        3000,
+        4500,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        0,
+        0,
+        1200,
+        1200
+      ],
+      "exit_pixel": [
+        950,
+        212
+      ]
+    }
+  ]
+}

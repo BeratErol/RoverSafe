@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import hashlib
+import os
 from importlib.metadata import version
 from math import ceil, floor, isfinite
 from pathlib import Path
@@ -113,6 +114,11 @@ class YOLOObstacleDetector:
                 f"YOLO modeli bulunamadı: {model_path}. Önce scripts/download_yolo_model.py çalıştırın."
             )
         try:
+            # Varsayılan önbellek proje içinde kalır; kullanıcı ayarı varsa korunur.
+            if not os.environ.get('YOLO_CONFIG_DIR'):
+                cache = Path.cwd()/'.cache'
+                cache.mkdir(parents=True,exist_ok=True)
+                os.environ['YOLO_CONFIG_DIR'] = str(cache)
             from ultralytics import YOLO  # Temel akış bu isteğe bağlı paketi yüklemez.
         except Exception as error:
             raise ObstacleDetectionError(

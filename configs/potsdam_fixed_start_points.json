@@ -1,0 +1,5 @@
+{
+  "description": "Illustrative fixed starts along the visible west-road RGB corridor. Exit, rover limits and model threshold remain unchanged; no feasibility-map selection. Every point is reported, including rejections.",
+  "source_mission_id": "west_road",
+  "points": [[520, 700], [480, 780], [480, 840], [480, 880]]
+}

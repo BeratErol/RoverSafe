@@ -13,9 +13,20 @@ from scripts.create_start_area_sample import prepare
 from scripts.verify_start_area import verify
 from start_area_cli import run
 from start_site_selection import find_route
+from scripts.run_demo import run_demo
 
 
 class StartDeliveryTests(unittest.TestCase):
+    def test_complete_offline_demo_compares_routing_and_acceptance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)/'demo'
+            result = run_demo(root)
+            self.assertTrue(result['completed'])
+            self.assertEqual(result['synthetic_cases'],12)
+            comparison = result['routing_comparison']
+            self.assertTrue(comparison['lower_weighted_cost'])
+            self.assertGreater(comparison['terrain_cost']['route_length_m'],comparison['shortest']['route_length_m'])
+            self.assertTrue((root/'routing/report.html').exists())
     def test_synthetic_acceptance_suite(self):
         with tempfile.TemporaryDirectory() as directory:
             summary = verify(Path(directory)/'suite')

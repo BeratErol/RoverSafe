@@ -1,0 +1,82 @@
+{
+  "description": "Fixed tile-local zones and exits specified before opening the previously unused 6_11 imagery for perception or terrain assessment. Same relative geometry as the RGB mission protocol; no feasible-component selection.",
+  "tile": "6_11",
+  "missions": [
+    {
+      "id": "north_road",
+      "crop_xywh": [
+        2400,
+        1200,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        100,
+        420,
+        300,
+        200
+      ],
+      "exit_pixel": [
+        950,
+        280
+      ]
+    },
+    {
+      "id": "central_walkway",
+      "crop_xywh": [
+        2400,
+        1800,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        100,
+        330,
+        300,
+        200
+      ],
+      "exit_pixel": [
+        950,
+        160
+      ]
+    },
+    {
+      "id": "west_road",
+      "crop_xywh": [
+        0,
+        2400,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        300,
+        100,
+        250,
+        300
+      ],
+      "exit_pixel": [
+        480,
+        900
+      ]
+    },
+    {
+      "id": "south_road",
+      "crop_xywh": [
+        3000,
+        4500,
+        1200,
+        1200
+      ],
+      "start_box_xywh": [
+        100,
+        320,
+        300,
+        200
+      ],
+      "exit_pixel": [
+        950,
+        212
+      ]
+    }
+  ]
+}

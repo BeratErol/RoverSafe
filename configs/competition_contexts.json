@@ -1,0 +1,20 @@
+{
+  "erc_traverse_offline": {
+    "competition": "erc_2026",
+    "task": "traverse",
+    "imagery_source": "organizer_provided",
+    "start_selection_authorized": false
+  },
+  "urc_2026_delivery": {
+    "competition": "urc_2026",
+    "task": "delivery",
+    "imagery_source": "live_drone",
+    "start_selection_authorized": false
+  },
+  "urc_2027_autonomy_reconnaissance": {
+    "competition": "urc_2027",
+    "task": "autonomy",
+    "imagery_source": "live_drone",
+    "start_selection_authorized": false
+  }
+}

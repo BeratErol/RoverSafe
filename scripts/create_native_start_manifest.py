@@ -12,8 +12,9 @@ from potsdam_data import sha256
 def create(base_manifest, destination, model, selection_path, protocol, yolo_model=None):
     spec = json.loads(base_manifest.read_text(encoding='utf-8'))
     selection = json.loads(selection_path.read_text(encoding='utf-8'))
+    protocol_hash = selection.get('protocol_sha256',selection.get('manifest_sha256'))
     if (selection['selection_split'] != 'validation' or selection['model_sha256'] != sha256(model)
-            or selection['protocol_sha256'] != sha256(protocol)):
+            or protocol_hash != sha256(protocol)):
         raise ValueError('Model/eşik/protokol doğrulama kaydıyla eşleşmiyor.')
     destination.parent.mkdir(parents=True,exist_ok=True)
     for key in ('rgb','elevation','allowed_mask','start_zone'):
@@ -27,12 +28,17 @@ def create(base_manifest, destination, model, selection_path, protocol, yolo_mod
     spec.pop('ground_mask',None)
     spec['source_sha256'] = {k:v for k,v in spec.get('source_sha256',{}).items() if 'label' not in k.lower()}
     spec['ground_mode'] = 'predicted'
-    spec['ground_mask_source'] = 'Locally trained Potsdam impervious-surface classifier; fixed validation threshold; no reference ground mask at inference.'
+    spec['ground_mask_source'] = 'Locally trained aerial surface classifier; fixed validation threshold; no reference ground mask at inference.'
     spec['surface'] = {'model_path':os.path.relpath(model.resolve(),destination.parent.resolve()),
                        'threshold':selection['threshold'],'grid_step':selection['feature_grid_step']}
+    if selection.get('encoder_path'):
+        spec['surface']['encoder_path'] = os.path.relpath(Path(selection['encoder_path']).resolve(),destination.parent.resolve())
     spec['surface_selection'] = {'split':'validation','threshold':selection['threshold'],
+                                 'feature_grid_step':selection['feature_grid_step'],
                                  'model_sha256':selection['model_sha256'],
-                                 'selection_sha256':sha256(selection_path),'protocol_sha256':sha256(protocol)}
+                                 'selection_sha256':sha256(selection_path),'protocol_sha256':protocol_hash}
+    if 'passes_validation_gate' in selection:
+        spec['surface_selection']['passes_validation_gate'] = selection['passes_validation_gate']
     if yolo_model:
         spec['obstacles'] = {'model_path':os.path.relpath(yolo_model.resolve(),destination.parent.resolve()),
                              'margin_m':.2,'confidence':.25,'image_size':1280,'device':'cpu'}

@@ -1,0 +1,10 @@
+{
+  "description": "Fixed illustrative missions on Potsdam 5_11. Zones and exits are specified before planner execution, without selecting feasible components. Urban semantic proxy, not a race terrain benchmark.",
+  "tile": "5_11",
+  "missions": [
+    {"id": "northwest", "crop_xywh": [600, 600, 1200, 1200], "start_box_xywh": [100, 100, 500, 1000], "exit_pixel": [900, 600]},
+    {"id": "northeast", "crop_xywh": [2400, 600, 1200, 1200], "start_box_xywh": [100, 100, 500, 1000], "exit_pixel": [900, 600]},
+    {"id": "southwest", "crop_xywh": [600, 2400, 1200, 1200], "start_box_xywh": [100, 100, 500, 1000], "exit_pixel": [900, 600]},
+    {"id": "southeast", "crop_xywh": [2400, 2400, 1200, 1200], "start_box_xywh": [100, 100, 500, 1000], "exit_pixel": [900, 600]}
+  ]
+}

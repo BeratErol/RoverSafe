@@ -28,7 +28,7 @@ Geliştirme verisiyle eğitim yapılır; model/eşik yalnız doğrulamada seçil
 .\.venv\Scripts\python.exe scripts/compare_aerial_models.py --protocol outputs/dense_expanded_protocol.json --baseline outputs/context_aerial/selection.json --improved outputs/dense_aerial_full/selection.json --output-dir outputs/aerial_urban_comparison
 ```
 
-Her modelin kendi selection.json dosyası gerekir; karşılaştırıcı kayıtlı model özeti ve eşiğini kullanır. Birleşik doğal arazi modeli ve dış test akışı [doğal arazi doğrulama belgesindedir](DOGAL_ARAZI_DOGRULAMA.md).
+Her modelin kendi selection.json dosyası gerekir; karşılaştırıcı kayıtlı model özeti ve eşiğini kullanır. Birleşik doğal arazi modeli ve dış test araçları bu paketin parçası değildir.
 
 ## Kaydedilmiş kentsel deney
 

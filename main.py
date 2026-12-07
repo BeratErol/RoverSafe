@@ -17,6 +17,9 @@ from surface_classification import SurfaceConfig
 
 def main() -> int:
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'start-batch':
+        from start_area_batch import main as start_batch_main
+        return start_batch_main(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == 'start-area':
         from start_area_cli import main as start_area_main
         return start_area_main(sys.argv[2:])
