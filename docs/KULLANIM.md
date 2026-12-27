@@ -2,6 +2,45 @@
 
 Komutlar proje kökünden çalıştırılır. Örneklerde Windows sanal ortam yorumlayıcısı kullanılır. Linux ve macOS üzerinde karşılığı `.venv/bin/python` yoludur.
 
+## Sunum arayüzü
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run demo_app.py
+```
+
+Arayüz Mars senaryosuna odaklanır; dört sekmesi vardır:
+
+1. **Canlı video (Mars):** Ingenuity 6. uçuş seyir videosu (`data/videos/ingenuity_mars_flight6.avi`) oynarken seçilen sıklıkta analiz yapılır. Yeşil kutu onaylı, sarı kutu henüz onaysız başlangıç alanıdır. Video bitince farklı bölümlerden en fazla 5 onaylı uygun alan örneği sayfada gösterilir. İstenirse başka bir kuşbakışı video yüklenebilir.
+2. **Fotoğraf analizi (Mars benzeri):** `data/samples/mars/` içindeki gerçek Mars (Ingenuity) ve Mars analoğu (Cinder Lake) görüntüleri tek tek veya topluca analiz edilir; kendi görüntünüzü de yükleyebilirsiniz.
+3. **Dünya örneği:** `data/samples/earth/` içindeki AGT-CV, Kaggle Drone ve AeroScapes görüntüleri. Yalnız klasik yöntem çalışır. Ölçek bilinmediği için rover kutusu piksel boyutuyla aranır.
+4. **Derin öğrenme:** Eğitimde ve eşik seçiminde kullanılmayan Potsdam 6_11 karosundan seçilmiş 5 kesitte klasik yöntem ile klasik yöntem + eğitilmiş model yan yana gösterilir. "Tümünü analiz et" beş örneği birlikte işler. Eğitilmiş model yalnız bu sekmede kullanılır.
+
+Arayüz verisi bir kez hazırlanır (internet gerekir):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
+.\.venv\Scripts\python.exe scripts/download_cinder_lake.py
+.\.venv\Scripts\python.exe scripts/prepare_mars_demo.py
+.\.venv\Scripts\python.exe scripts/prepare_demo_samples.py
+```
+
+`prepare_demo_samples.py`, Dünya ve Potsdam örneklerini `data/datasets/` altına indirilmiş veri setlerinden keser; bağlantılar ve indirme adımları [README](../README.md) içindeki "Veri seti" bölümündedir.
+
+**Ölçek ve bırakma payı.** Örneklerin metre/piksel ölçeği `data/samples/mars/sources.json` ve video JSON'unda kayıtlıdır (Ingenuity ≈ 0,036; Cinder Lake 0,084). Ölçek biliniyorsa rover (0,99 × 0,67 m), 0,20 m güvenlik payı ve sabit 1 m bırakma hatası payı piksele çevrilir (`ground_scale.py`). Yüklenen görüntüde ölçek elle girilir; bilinmiyorsa varsayılan piksel boyutu kullanılır.
+
+**Risk katmanı ve ilk 3 aday.** Fotoğraf sonucunda elenen alanlar renklidir: kırmızı pürüzlü/kenarlı (kaya, krater kenarı), mor gölge/gökyüzü, turuncu tespit edilen nesne, sarı düz ama dar alan. Numaralı kutular birbirinin bırakma alanıyla çakışmayan en iyi 3 adaydır (`risk_overlay.py`).
+
+**Doğruluk kontrolü.** Fotoğraf bölümünün altındaki panel, aşağıdaki komutun sonucunu gösterir:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_cinder_lake.py
+```
+
+Çıktı `outputs/cinder_lake_validation/` altındadır (`summary.json`, `tiles.png` ve arayüzde yan yana gösterilen üç örnek çift).
+
+`prepare_mars_demo.py`, videodan iniş karelerini sabit bir kuralla çıkarır (NASA görüntü kimliği `LUJ` ile biten seyir kareleri tutulur, `A0J` iniş kareleri atılır; 106 kareden 100'ü, 25 s). Cinder Lake DEM kesiti varsa ondan 6 kuşbakışı örnek üretir. Kenar çubuğunda yalnız YOLO seçeneği vardır; YOLO, `models/yolo11n.pt` ve `ultralytics` kuruluysa açık gelir. YOLO Dünya fotoğraflarıyla eğitildiği için Mars videosunda yanlış nesne bulabilir: videodaki 50 analizin YOLO kapalıyken 33'ü, açıkken 27'si onaylıdır. Arayüz komut satırıyla aynı karar kurallarını kullanır; yüklenen videolar `outputs/app_runs/` altına yazılır.
+
 ## Görüntü analizi
 
 ```powershell
@@ -27,6 +66,34 @@ JSON ayar dosyasıyla çalıştırma:
 ```
 
 `--stride` kare örnekleme aralığını, `--max-frames` işlenecek en fazla kare sayısını belirler.
+
+Her kare bağımsız puanlanır; buna ek olarak kararlı öneri hesaplanır. Ardışık kareler ORB öznitelikleri ve RANSAC homografisiyle hizalanır, önceki öneri yeni kareye taşınır. Öneri en az 3 karede aynı yerde desteklenirse `confirmed` olur; tek karelik sıçramalar onaylı öneriyi değiştirmez, 2 kareden uzun desteksizlik veya hizalama kaybı onayı düşürür. Dejenere hizalamalar (`implausible_motion`) kullanılmaz. `frames.jsonl` her kare için `consensus` kaydını, `video_summary.json` ise `temporal_consensus` özetini (onaylı kare oranı, öneri değişimi, kamera hareketi çıkarılmış ham/kararlı öneri kayması) içerir. Bu görüntü düzleminde kararlılaştırmadır; dünya koordinatında takip veya SLAM değildir.
+
+Uygulama tepeden (nadir) drone görüntüsü için tasarlanmıştır. Eğik çekilmiş karelerde üst kenara bağlı geniş gökyüzü bölgesi aday alanlardan çıkarılır (`sky_guard.py`); kayıt `settings.json` içinde `sky_guard` alanındadır. Bu bir renk/konum kuralıdır, anlamsal model değildir.
+
+Arayüzün canlı video bölümünde "Oynat ve analiz et" videoyu kendi hızında oynatır ve analizi seçilen sıklıkta (varsayılan saniyede 2) yapar; iki analiz arasında onaylı kutu kamera hareketine göre taşınır (`live_analysis.py`). Çok karanlık gölge alanları da aday dışıdır (`shadow_guard`).
+
+Mars verisi (internet gerekir):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
+.\.venv\Scripts\python.exe main.py data/videos/ingenuity_mars_navcam.avi --video --output-dir outputs/video_mars_ingenuity
+```
+
+Gezegen yüzeyi analog sahası DEM'i (USGS Cinder Lake, doi:10.5066/P13W5FTZ) indirildikten sonra:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_cinder_lake_mission.py --dem data/datasets/cinder_lake/<dem>.tif --center 454100 3907030 --size-m 40 --output-dir outputs/cinder_lake_inputs
+.\.venv\Scripts\python.exe main.py start-area --manifest outputs/cinder_lake_inputs/manifest.json --output-dir outputs/cinder_lake_result
+```
+
+Doğal arazi demo videosu, eğitimde kullanılmayan AGT-CV dış test kaydından ardışık karelerle üretilir (internet gerekir, yaklaşık 110 MB):
+
+```powershell
+.\.venv\Scripts\python.exe scripts/create_agt_cv_video.py --start 400 --end 480 --step 2
+.\.venv\Scripts\python.exe main.py data/videos/agt_cv_natural_demo.avi --video --output-dir outputs/video_natural_classic
+.\.venv\Scripts\python.exe main.py data/videos/agt_cv_natural_demo.avi --video --surface --config configs/surface_dense_aerial.json --output-dir outputs/video_natural_model
+```
 
 ## Nesne tespiti
 
@@ -163,19 +230,6 @@ Yollar protokol dosyasına göredir. Her `id` ve her `mission_id`/`method` çift
 Reddedilen görevler normal karar olarak raporlanır. Dosya/analiz/değerlendirme hataları saklanır, sonraki göreve devam edilir ve komut sıfırdan farklı çıkış koduyla sonlanır. Yapısal protokol hataları çalışma başlamadan reddedilir. Çıktı klasörü yeni veya boş olmalıdır.
 
 Manifestler ve değerlendirme maskeleri toplu çıktı klasörünün dışında tutulmalıdır. Üretilen karar haritası kendi değerlendirme etiketi olarak kullanılamaz.
-
-### Sabit Potsdam görevlerini hazırlama
-
-Kaynak karolar ve doğrulamada seçilmiş model/eşik kaydı mevcutsa:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/prepare_potsdam_missions.py --missions configs/potsdam_missions.json --output-dir outputs/potsdam_missions_inputs
-.\.venv\Scripts\python.exe main.py start-batch --protocol outputs/potsdam_missions_inputs/study.json --output-dir outputs/potsdam_mission_study
-```
-
-Hazırlayıcı model, seçim ve eğitim protokolü dosyalarını varsayılan yerel konumlarından okur; bunlar `--model`, `--selection`, `--training-protocol` ile değiştirilebilir. `--yolo-model` verilirse üçüncü yöntem eklenir. Model özeti ve protokol, doğrulama seçim kaydıyla eşleşmelidir. Hiçbir yöntem test sırasında eğitilmez veya eşiği değiştirilmez.
-
-Başlangıç kutuları ve çıkışlar `configs/potsdam_missions.json` içinde önceden tanımlıdır; uygun bileşen arayarak çıkış seçilmez. Uygun alan içermeyen görevler de hazırlanır. Varsayılan görevler şehir ortofotosu üzerinde örneklerdir; rover yarışma arazisi veya bağımsız saha doğrulaması değildir. Önceki `prepare_start_area_demo.py` aracı referans destekli hedef seçtiğinden bu yeni sabit görev protokolünden ayrı yorumlanır.
 
 ## Arazi maliyetine göre rota seçimi
 

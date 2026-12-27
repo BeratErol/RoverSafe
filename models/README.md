@@ -19,7 +19,6 @@ Bağlam modeli için `requirements-context.txt` ve `scripts/download_context_enc
 
 `resnet18_dense_v4`, aynı 419 özellik üzerinde öğrenilmiş evrişimli bölümleme başlığıdır. `.pth` dosyası yalnız `weights_only=True` ile yüklenir; bağımsız ResNet kodlayıcı özeti yine kontrol edilir. Eğitimde altı sınıflı kentsel başlık veya iki sınıflı birleşik zemin başlığı kullanılabilir. Büyük görüntüler eğitim ölçeğini koruyan, 4 piksel ızgarasına hizalı örtüşen pencerelerle işlenir.
 
-`configs/surface_dense_urban.json`, yalnız kentsel Potsdam doğrulama/test koşulunu geçen modeli seçer; doğal arazi başarısı bu profilden çıkarılmaz. Hava modelinin ayrı alanlardaki deneyleri ve tekrar üretim [hava doğrulama belgesindedir](../docs/HAVA_DOGRULAMA.md).
 
 Modelin yanındaki JSON dosyası eğitim örneklerini, parametreleri, sınıf sayılarını ve dosya özetlerini kaydeder. Model seçimi ve eşik, kullanılan ayar dosyasında belirtilir. Sınıf puanı fiziksel güvenlik olasılığı değildir.
 

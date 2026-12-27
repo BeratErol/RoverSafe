@@ -13,6 +13,16 @@ ERC Rev.3, drone kullanımını Droning alt göreviyle sınırlar. Droning göre
 
 URC sürümleri aynı kabul edilmez: 2026 Q&A drone kullanımını Delivery ile sınırlar. 2027 Q&A, Autonomy sırasında astronota yardım bağlamında keşif dronunu ayrıca açıklar; operatör ve otonomi koşulları vardır. DEM'in kamuya sunulması garanti edilmez. Buradan bütün görevlerde serbest uçuş veya başlangıç yerini değiştirme hakkı çıkarılmaz.
 
+## Aralık 2026 kontrolü ve proje senaryosu
+
+Kaynaklar yeniden kontrol edildi:
+
+- [URC Delivery Mission parkur kuralları](https://sites.google.com/a/marssociety.org/urc/home/requirements-guidelines/delivery-mission-course): drone parkurun her yerini, her aşamada keşfedebilir; ulaşılamayan yükseltideki tabelayı okuma görevi (3a) vardır; enkaz taşıyamaz; her kalkış için izin ve görüş hattındaki gözcü gerekir.
+- [URC Q&A](https://sites.google.com/a/marssociety.org/urc/home/requirements-guidelines/qa): 2026'da drone yalnız Delivery görevinde kullanılabilir (Rover Q9); takımlar bulabildikleri LIDAR, fotoğraf ve haritaları algoritmalarında kullanabilir (Rover Q10).
+- ERC: drone bilim görevindedir; rover'ın ulaşamadığı yerlerden tam otonom görüntü toplar ve sonda tanıma gibi işler yapar ([ERC 2023 değişiklikleri](https://roverchallenge.eu/?p=9126), [FHNW ERC takımı notları](https://www.fhnw.ch/plattformen/erc-rover/tag/drone/)).
+
+Sonuç: iki yarışmada da drone **keşif ve görüntü toplama** aracıdır; rover'ın başlangıç noktasını organizatör belirler. RoverSafe'in "drone keşif görüntüsünden rover bırakma/başlangıç alanı önerisi" senaryosu bu keşif rolünün Mars benzeri arazide bir uzantısıdır ve yarışmadan esinlenen bir görev tanımıdır; yarışma kuralı olarak sunulmaz. Sunum arayüzü bu nedenle yalnız kuşbakışı Mars (Ingenuity) ve Mars analoğu (Cinder Lake) verisi gösterir.
+
 ## Kod içindeki denetim
 
 Manifestte `competition_context` bulunmadığında çıktı `research_only` olarak işaretlenir. Kullanılabilecek bağlam örnekleri `configs/competition_contexts.json` içindedir. Yarışma bağlamında sabit başlangıç değerlendirmesi esas alınır. `select_within_zone` için kullanıcı açık organizatör yetki kaynağı belirtmelidir; bu beyan yazılım tarafından doğrulanmış izin sayılmaz.

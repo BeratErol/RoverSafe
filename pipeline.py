@@ -22,6 +22,8 @@ class FrameResult:
     obstacles: ObstacleResult | None
     settings: dict
     surface: SurfaceResult | None = None
+    sky_mask: object = None  # Aday dışı bırakılan gökyüzü (bool dizi) veya None
+    shadow_mask: object = None  # Aday dışı bırakılan koyu gölge (bool dizi) veya None
 
 
 def process_frame(
@@ -37,6 +39,7 @@ def process_frame(
     obstacle_detector: YOLOObstacleDetector | None = None,
     surface_config: SurfaceConfig | None = None,
     surface_predictor: SurfacePredictor | None = None,
+    sky_guard: bool = True,
 ) -> FrameResult:
     """Dosya veya görsel yazmadan bir kareyi işler; video ve deneylerde ortak akış."""
     if obstacle_detector is not None:
@@ -65,6 +68,15 @@ def process_frame(
     exclusion = obstacles.exclusion_mask.copy() if obstacles is not None else None
     if surface is not None:
         exclusion = surface.exclusion_mask.copy() if exclusion is None else exclusion | surface.exclusion_mask
+    sky = shadow = None
+    if sky_guard and segmentation_config is not None:
+        from sky_guard import detect_shadow, detect_sky
+        sky = detect_sky(result.original_bgr)
+        if sky.oblique_view:
+            exclusion = sky.mask.copy() if exclusion is None else exclusion | sky.mask
+        shadow = detect_shadow(result.original_bgr)
+        if shadow.oblique_view:
+            exclusion = shadow.mask.copy() if exclusion is None else exclusion | shadow.mask
     # Hatalı analiz ayarlarında yarım çıktı üretmeden önce doğrulama yapılır.
     terrain = analyze_terrain(result.processed, terrain_config) if terrain_config is not None else None
     candidates = extract_candidates(
@@ -87,8 +99,13 @@ def process_frame(
         'surface_encoder_sha256':getattr(surface,'encoder_sha256',None),
         'surface_feature_version':getattr(surface,'feature_version',None),
         'surface_viewpoint':getattr(surface,'viewpoint',None),
+        "sky_guard": {"enabled": sky is not None, "excluded_fraction": sky.fraction if sky else None,
+                      "oblique_view": sky.oblique_view if sky else None},
+        "shadow_guard": {"enabled": shadow is not None, "excluded_fraction": shadow.fraction if shadow else None},
     }
-    return FrameResult(result, terrain, candidates, scoring, obstacles, settings, surface)
+    return FrameResult(result, terrain, candidates, scoring, obstacles, settings, surface,
+                       sky_mask=sky.mask if sky is not None and sky.oblique_view else None,
+                       shadow_mask=shadow.mask if shadow is not None and shadow.oblique_view else None)
 
 
 def process_image_file(

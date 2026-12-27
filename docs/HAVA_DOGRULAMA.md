@@ -31,30 +31,9 @@ Kabul koşulu doğrulamadaki **iki alan için ayrı ayrı** ve dış testte prec
 
 Testte Riverbank görüntüleri model veya eşik seçiminde kullanılmadı. Ayrı kayıt sekansı, ayrı coğrafi saha garantisi değildir; konum temelli saha bağımsızlığı doğrulanmış gibi sunulmaz. Aynı kaydın kareleri ilişkilidir. Etiketler yazarların SAM3 destekli anotasyonlarıdır; fiziksel sürülebilirlik ölçümleri değildir. Bilinmeyen alanlar precision/recall hesabına katılmaz; kapsam ve bilinmeyen kabul oranı test JSON kaydında ayrıca bulunur.
 
-## Gerçek görüntü ve yükseklik zinciri
+## Kentsel görevler
 
-[ISPRS Potsdam](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx) eşleşen ortofoto ve DSM verisi 0,05 m ızgaradadır. Referans Husky A200 boyutları ve değişmeyen proje hareket sınırları kullanılır. AGT-CV alt kümesi aynı ızgarada drone DSM sağlamadığı için bu veriden yükseklik uydurulmaz; doğal arazi görüntü testi ile metrik test ayrı kanıtlardır.
-
-Akış: RGB → otomatik zemin tahmini → isteğe bağlı YOLO → gerçek DSM arazi analizi → rover ayak izi → başlangıç alanı → A* rota → GeoJSON/GeoTIFF ve semantik değerlendirme. Referans etiketler tahmine girmez; yalnız karşılaştırma ve tahmin sonrası ölçüm içindir.
-
-Kısıtlı başlangıç bölgeleri, tüm görüntünün başlangıca açık olduğu ayrı araştırma senaryosu ve sabit başlangıçlar ayrı protokollerdir. Çıkışlar ve rover sınırları sonuç almak için değiştirilmez. Bölge genişletilmiş örnek, kısıtlı görevde başarı olarak sayılmaz. Ret ve hata satırları raporda tutulur.
-
-Kentsel modelle geniş bölge örneğindeki yol görevinde otomatik alan ve 0,45 m rota bulundu; önceki model çıkışı reddetti. Sabit başlangıç listesindeki dört noktadan biri 1,00 m rota ile kabul edildi, diğer üçü reddedildi. Kabul edilen örneklerde ayak izi ve rota zarfının hedef dışı/bilinmeyen etiket kesişimi sıfırdı. Bu kısa rota örnekleridir; uzun yarışma parkuru veya fiziksel saha testi değildir. Diğer görevlerde uygun olmayan çıkışlar öneri üretmeden reddedildi.
-
-Birleşik model aynı kentsel çıkışlarda öneri üretmedi; bu sonuç `outputs/aerial_e2e_joint/` içinde korunur. Doğal görüntü başarısı kentsel görev başarısının garantisi değildir. Metre tabanlı gösterimde kentsel profil, doğal drone görüntü deneyinde birleşik profil kullanılır; otomatik alan türü seçicisi bulunmaz.
-
-## Asgari başlangıç–çıkış mesafesi deneyi
-
-Önceki kısa rota kayıtlarına ek olarak aynı `west_road` ortofoto/DSM, çıkış, Husky profili, model ve eşik korunarak dört görev gereksinimi çalıştırıldı. Bu, aynı kentsel örneğin yeniden değerlendirilmesidir; yeni bağımsız test veya yarışma sahası değildir.
-
-| Asgari kuş uçuşu mesafe | Referans rota | Hava modeli + YOLO rotası |
-| --- | --- | --- |
-| 0 m | 0,30 m | 0,45 m |
-| 2 m | 2,50 m | 3,60 m |
-| 5 m | 7,30 m | 6,05 m |
-| 20 m | Öneri yok | Öneri yok |
-
-5 metre koşulunda model + YOLO başlangıcı çıkıştan kuş uçuşu 5,03 metre uzaktadır. Kabul edilen rotalarda etiketli hedef dışı zemin kesişimi sıfırdır; semantik etiket fiziksel sürüş emniyetini doğrulamaz. Önceki model dört gereksinimde de çıkışı reddetti. 20 metreyi karşılayacak aday bulunamayınca sistem daha kısa rotaya dönmedi. Toplam 16 analiz, girdiler ve ret tanıları `outputs/distance_real/report.html` ile `results/report.html` içinde saklanır. 6,05 metrelik bu örnek uzun yarışma parkuru doğrulaması sayılmaz.
+Kentsel (Potsdam) ortofoto üzerinde rover başlangıç/rota görevleri, projenin Mars odaklı kapsamı dışında kaldığı için Aralık 2026'da kaldırıldı. Potsdam karoları yalnız hava modelinin eğitim ve doğrulama verisi olarak kullanılmaya devam eder.
 
 ## Tekrar üretim
 
@@ -73,7 +52,7 @@ Potsdam'ın resmî indirme paylaşımından güncel doğrudan arşiv URL'si alı
 .\.venv\Scripts\python.exe scripts/train_dense_aerial.py --protocol outputs/dense_expanded_protocol.json --output-dir outputs/dense_aerial_full --epochs 24
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split development
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split validation
-.\.venv\Scripts\python.exe scripts/train_dense_mixed.py --output-dir outputs/dense_aerial_joint --epochs 24
+.\.venv\Scripts\python.exe scripts/train_dense_mixed.py --output-dir outputs/dense_aerial_joint --epochs 30
 .\.venv\Scripts\python.exe scripts/freeze_aerial_selection.py --study outputs/dense_aerial_joint
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split external_test
 .\.venv\Scripts\python.exe scripts/evaluate_aerial_external.py --study outputs/dense_aerial_joint --output-dir outputs/aerial_natural_external
@@ -90,20 +69,11 @@ Tek görüntüde birleşik model:
 .\.venv\Scripts\python.exe main.py data/datasets/agt_cv_split/external_test/images/drone_frame_000020.png --surface --config configs/surface_dense_aerial.json --score --output-dir outputs/aerial_image_demo
 ```
 
-Bu RGB komutu metre tabanlı uygunluk iddia etmez. Gerçek DSM görev karşılaştırması:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/download_yolo_model.py
-.\.venv\Scripts\python.exe scripts/run_aerial_e2e.py
-```
-
-Bu komut kentsel modeli ve geniş başlangıç bölgesi protokolünü kullanır. RGB yol örnekleri `5_11` verisini ve DSM'sini gerektirir; bu karo geliştirme protokolüne eklenmez. `configs/potsdam_rgb_missions.json`, `configs/potsdam_region_missions.json` ve `configs/potsdam_fixed_start_points.json` farklı görev tanımlarını korur.
+Bu RGB komutu metre tabanlı uygunluk iddia etmez.
 
 Yerel görsel raporlar:
 
 - `outputs/aerial_urban_comparison/report.html`: aynı kentsel testte önceki/yeni model.
 - `outputs/aerial_natural_external/report.html`: ayrı doğal arazi drone test sekansı.
-- `outputs/aerial_e2e_regions/report.html`: geniş başlangıç bölgesinde kentsel model ve YOLO karşılaştırması.
-- `outputs/aerial_fixed/report.html`: verilen sabit başlangıçların kabul/ret sonuçları.
 - `outputs/critical_completion_aerial/report.html`: referans kapsamındaki kalite kontrolleri.
 - `outputs/aerial_completion/report.html`: üç işin ölçümleri, alt raporlar ve açık sınırlar.

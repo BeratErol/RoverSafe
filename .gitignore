@@ -49,3 +49,13 @@ reports/runs/
 !/docs/MODEL_EGITIMI.md
 
 !/docs/DOGAL_ARAZI_DOGRULAMA.md
+
+!/docs/KOD_REHBERI.md
+
+# Third-party sample images (prepared with scripts/prepare_demo_samples.py)
+/data/samples/earth/*.png
+/data/samples/potsdam/*.png
+
+# Local copy used only for the presentation, and submission files
+/RoverSafe_Sunum/
+/Teslim/

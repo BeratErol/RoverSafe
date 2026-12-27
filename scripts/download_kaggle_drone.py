@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = "santurini/semantic-segmentation-drone-dataset"
-BASE = f"https://www.kaggle.com/api/v1/datasets"
+BASE = "https://www.kaggle.com/api/v1/datasets"
 
 
 def request(url):

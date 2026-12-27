@@ -1,0 +1,57 @@
+[
+  {
+    "file": "potsdam_1_cati_ve_yol.png",
+    "source": "ISPRS / BSF Swissphoto, Potsdam, karo 6_11 (test karosu)",
+    "crop_xy": [
+      1950,
+      2850
+    ],
+    "ground_resolution_m": 0.05,
+    "note": "Eğitimde ve eşik seçiminde kullanılmadı; 36 test kesitinden seçilmiş örnek",
+    "url": "https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx"
+  },
+  {
+    "file": "potsdam_2_cadde_ve_catilar.png",
+    "source": "ISPRS / BSF Swissphoto, Potsdam, karo 6_11 (test karosu)",
+    "crop_xy": [
+      3750,
+      2850
+    ],
+    "ground_resolution_m": 0.05,
+    "note": "Eğitimde ve eşik seçiminde kullanılmadı; 36 test kesitinden seçilmiş örnek",
+    "url": "https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx"
+  },
+  {
+    "file": "potsdam_3_meydan.png",
+    "source": "ISPRS / BSF Swissphoto, Potsdam, karo 6_11 (test karosu)",
+    "crop_xy": [
+      150,
+      1050
+    ],
+    "ground_resolution_m": 0.05,
+    "note": "Eğitimde ve eşik seçiminde kullanılmadı; 36 test kesitinden seçilmiş örnek",
+    "url": "https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx"
+  },
+  {
+    "file": "potsdam_4_park_eden_araclar.png",
+    "source": "ISPRS / BSF Swissphoto, Potsdam, karo 6_11 (test karosu)",
+    "crop_xy": [
+      1050,
+      2850
+    ],
+    "ground_resolution_m": 0.05,
+    "note": "Eğitimde ve eşik seçiminde kullanılmadı; 36 test kesitinden seçilmiş örnek",
+    "url": "https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx"
+  },
+  {
+    "file": "potsdam_5_oneri_yok.png",
+    "source": "ISPRS / BSF Swissphoto, Potsdam, karo 6_11 (test karosu)",
+    "crop_xy": [
+      4650,
+      2850
+    ],
+    "ground_resolution_m": 0.05,
+    "note": "Eğitimde ve eşik seçiminde kullanılmadı; 36 test kesitinden seçilmiş örnek",
+    "url": "https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx"
+  }
+]

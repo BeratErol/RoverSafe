@@ -28,7 +28,7 @@ Potsdam geliştirme/doğrulama/test karoları ayrıdır. Doğal arazi için AGT-
 
 Mimari ve geliştirme verisi birlikte değiştiğinden ilk iki satır yalnız mimari etkisini ölçmez. Kabul koşulu precision ≥ 0,80 ve recall ≥ 0,40'tır; birleşik modelde iki doğrulama alanı da ayrı ayrı geçmelidir. Bu eşikler proje semantik kalite koşullarıdır. Ayrıntılar [hava doğrulama belgesindedir](HAVA_DOGRULAMA.md).
 
-Gerçek RGB + DSM zincirinde kentsel model ve YOLO, Husky A200 referans boyutlarıyla çalıştırıldı. Aynı çıkış ve arazi üzerinde 5 metre kuş uçuşu ayrım koşulunda 5,03 metre ayrım ve 6,05 metre rota bulundu. 20 metre koşulunda öneri verilmedi. Kabul edilen rotalarda etiketli hedef dışı alan kesişimi sıfırdı; bu sonuç fiziksel sürüş testi değildir. Birleşik modelin kentsel çıkışları reddettiği örnekler korunur.
+Kentsel (Potsdam) ortofoto üzerinde rover başlangıç/rota görevleri, projenin Mars odaklı kapsamı dışında kaldığı için Aralık 2026'da kaldırıldı. Potsdam karoları yalnız hava modelinin eğitim ve doğrulama verisi olarak kullanılmaya devam eder.
 
 ## Video ve performans
 
@@ -41,7 +41,7 @@ Gerçek AeroScapes demo sekansından üretilmiş 20 kareli video kullanıldı. K
 | Birleşik hava modeli | 1 | 1,69 | 1,64 |
 | Birleşik hava modeli | 3 | 2,17 | 2,01 |
 
-Ortam: Windows, Python 3.12.14, CPU, OpenCV 4.14.0.94 ve Torch 2.14.1. Donanım kimliği, iş parçacığı sayısı, ilk kare/medyan/P95 süreleri ve model özetleri `outputs/video_delivery/summary.json` içindedir. Model yüklemesi her tekrarda yeniden yapılır. Kare adımları farklı sayıda ve içerikte kare ölçtüğünden fark yalnız adım parametresine bağlanamaz; kare atlamak tek kare çıkarımını hızlandırmaz. Hava modeli mevcut ölçümde gerçek zamanlı değildir. YOLO bu video hız deneyine dahil değildir. Takip/SLAM ve hareketli kameradan dünya koordinatında rota güncelleme yoktur.
+Ortam: Windows, Python 3.12.14, CPU, OpenCV 4.14.0.94 ve Torch 2.14.1. Donanım kimliği, iş parçacığı sayısı, ilk kare/medyan/P95 süreleri ve model özetleri `outputs/video_delivery/summary.json` içindedir. Model yüklemesi her tekrarda yeniden yapılır. Kare adımları farklı sayıda ve içerikte kare ölçtüğünden fark yalnız adım parametresine bağlanamaz; kare atlamak tek kare çıkarımını hızlandırmaz. Hava modeli mevcut ölçümde gerçek zamanlı değildir. YOLO bu video hız deneyine dahil değildir. Kareler arası görüntü düzlemi hizalaması ve kararlı öneri vardır; dünya koordinatında takip/SLAM ve hareketli kameradan rota güncelleme yoktur.
 
 Tekrar üretim:
 
@@ -51,6 +51,44 @@ Tekrar üretim:
 ```
 
 Veri/model dosyaları önceden hazırlanmalıdır. Temel hattı ölçmek için `--surface-config` kaldırılır. Yeni veya boş çıktı klasörü gerekir. Bütün çıktı videoları yeniden okunur; kare indeksleri adım koşuluyla karşılaştırılır.
+
+### Doğal arazi videosunda kararlı öneri
+
+AGT-CV dış test kaydından (eğitim ve doğrulamada kullanılmadı) ardışık 41 tepeden kare 960×540 videoya dönüştürüldü. Kareler arası hizalama 41 karenin 40'ında başarılı oldu (ilk kare referanstır).
+
+| Yöntem | Öneri verilen kare | Onaylı kararlı öneri | Kamera hareketi çıkarılmış öneri kayması (medyan) | İşleme FPS |
+| --- | ---: | ---: | --- | ---: |
+| Klasik görüntü işleme | 41/41 | %80,5 | 9,18 px → 3,17 px | 8,91 |
+| Eğitilmiş hava modeli (eşik 0,9) | 3/41 | %0 | — | 0,26 |
+
+Klasik yöntem hızlı ve kararlı, ancak ilk 10 karede durgun nehir suyunu düz zemin olarak onayladı; sonrasında otluk alanları önerdi. Eğitilmiş model su, çatı veya otluk alan önermedi; yalnız üç karede asfalt alan seçti ve diğer karelerde öneriden kaçındı. Model eşiği doğrulamada seçildiği için bu test videosuna göre değiştirilmedi. Sonuç, klasik akışın yalnız görsel ön eleme olduğunu ve modelin bu sahnede temkinli davrandığını gösterir; fiziksel emniyet ölçümü değildir.
+
+## Mars ve gezegen yüzeyi analog verileri
+
+Proje bağlamı ERC ve URC'dir: drone, roverın bırakılacağı ve göreve başlayacağı yüzeyi engebeli, kayalık ve kraterli arazide seçer. Bu bağlama en yakın iki açık veri kaynağı kullanıldı.
+
+**Ingenuity Mars helikopteri, 6. uçuş (sol 91).** NASA Mars 2020 ham görüntü yayınındaki (kamu malı) aşağı bakan 640×480 gri navigasyon kamerası kareleri. 106 kare videoya dönüştürüldü (`scripts/download_ingenuity_navcam.py`); sunum için son 6 iniş karesi sabit kuralla çıkarıldı (`scripts/prepare_mars_demo.py`). Kameranın açısal çözünürlüğü 3,6 mrad/piksel, uçuş irtifası 10 m olduğundan görüntü merkezinde yaklaşık 0,036 m/piksel ölçek kullanılır. Klasik akış ve kararlı öneri: 106 karenin 101'inde kare hizalaması başarılı; karelerin %67'sinde onaylı öneri; kamera hareketi çıkarılmış öneri kayması 5,0 px → 2,05 px; 3 onaylı öneri değişimi. Öneriler çoğunlukla taşsız düz kuma düştü. Son karede (iniş sonrası, kamera yere çok yakın) helikopterin kendi gölgesi karenin çoğunu kapladı ve öneri gölgenin içine düştü. Aydınlık zemine göre çok karanlık alanları aday dışı bırakan gölge koruması eklendi (`sky_guard.detect_shadow`); bu karede artık öneri verilmiyor. Gerçek Mars görüntüsünde zemin etiketi olmadığından bu bir doğruluk ölçümü değil, davranış gösterimidir.
+
+**Cinder Lake krater alanı (Arizona).** Apollo döneminden beri gezegen yüzeyi eğitim sahası olarak kullanılan yapay krater alanının USGS İHA türevli DEM'i (doi:10.5066/P13W5FTZ, CC0, yaklaşık 2,1 cm). 4,2 GB'lık dosyanın krater alanını kapsayan 180×180 m'lik bölümü tam çözünürlükte alındı; `scripts/prepare_cinder_lake_mission.py` 40 m'lik pencereyi 5 cm ızgaraya indirger, batıda başlangıç bölgesi ve doğuda çıkışı planlamadan önce sabit oranlarla tanımlar. Veri setinde ortofoto olmadığından karar yalnız yükseklik geometrisine dayanır; görüntü katmanı gölgelendirmedir.
+
+| Pencere merkezi (UTM 12N) | Durum | Eğim | Pürüzlülük | Rota |
+| --- | --- | ---: | ---: | ---: |
+| 454090, 3907090 | Çıkış krater kenarı eğiminde; `exit_goal_not_traversable` | — | — | — |
+| 454100, 3907030 | `candidate_selected`, 75 339 uygun başlangıç merkezi | 4,65° | 0,0048 m | 25,75 m |
+
+**Görüntüden yapılan önerinin yükseklik verisiyle doğrulanması.** `scripts/evaluate_cinder_lake.py`, 180 m'lik kesiti 5 × 5 pencereye (her biri 38,4 m, 0,075 m/piksel) böler. Her pencereden yalnız Mars tonlu görüntü üretilir; işlem hattı yükseklik değerlerini görmeden Husky ayak izi + 0,20 m güvenlik payı + 1 m bırakma payıyla en iyi 3 noktayı önerir. Doğruluk etiketi DEM'den çıkarılır: hücre eğim ≤ 10°, pürüzlülük ≤ 0,02 m ve basamak ≤ 0,05 m ise güvenlidir. Öneri, ayak izi + 0,20 m pay tamamen güvenli hücrelerdeyse doğru sayılır.
+
+| Ölçüt | Sonuç |
+| --- | ---: |
+| Öneri verilen pencere | 25 / 25 |
+| En iyi öneri güvenli | 25 / 25 (%100) |
+| İlk 3 aday güvenli | 74 / 75 (%98,7) |
+| En iyi önerinin bırakma alanında güvenli hücre oranı (ortalama) | %100 |
+| Aynı pencerelerde rastgele seçilen noktanın güvenli olma oranı | %70,5 |
+
+En zor beş pencerede (rastgele seçimin güvenli olma oranı %38–56) de en iyi öneri güvenliydi. Bırakma payı 0 m ve 2 m alındığında en iyi öneri yine 25/25 güvenli kaldı. Sınırlama: görüntü aynı DEM'den üretildiği için kaya ve kenarlar gerçek fotoğraftan daha belirgindir; sonuç gerçek kamera görüntüsü için üst sınıra yakındır. Görüntü hafif eğimleri tek başına göremez; krater iç yamaçları DEM'de güvensiz çıktığı halde görüntüde zayıf görünür, öneriler bu bölgelerden uzak düşmüştür.
+
+Husky A200 referans ölçüleri ve proje varsayımı sınırlar (10° eğim, 0,02 m pürüzlülük) değiştirilmedi. Pürüzlülük medyanı yaklaşık 0,003 m'dir; hücrelerin %98,7'si sınırın altındadır. Bu analog saha Mars değildir ve DEM'in fotogrametri hatası ayrıca kalibre edilmedi.
 
 ## Kurulum ve teslim kontrolü
 
@@ -64,9 +102,9 @@ python -m venv .venv
 
 Kontrol; `pip check`, örnek görüntü, referans roverla 12 senaryolu metrik demo, sentetik video/codec ve otomatik testleri çalıştırır. Ortamın sistem paketlerini kullanmadığı ve açılmış kaynakların SHA-256 eşleşmesi kaydedilir. Bağlam/YOLO bağımlılıkları kurulmadıysa ilgili testler açıkça atlanır; tüm modeller temiz ortamda sınanmış sayılmaz. Geliştirme ortamındaki tam test kaydı ayrıca tutulur. Kilitli paketlerin indirilmesi internet gerektirir; kurulum sonrası sentetik demo veri/model indirmez.
 
-Prova sonucunda paket tutarlılığı, örnek görüntü, 12 senaryolu referans rover demosu ve video/codec kontrolü geçti. Yeni ortamda 139 test geçti; Torch kurulmadığından 6 isteğe bağlı test atlandı. Geliştirme ortamında 145 testin tamamı geçti. Açılmış kaynak paketinin dosya özetleri eşleşti; sistem paketleri kullanılmadı. Bu prova tam model ortamının temiz kurulum testi olarak sunulmaz.
+Prova sonucunda paket tutarlılığı, örnek görüntü, 12 senaryolu referans rover demosu ve video/codec kontrolü geçti. Yeni ortamda 148 test geçti; Torch (3) ve bağlam modeli (4) bağımlılıkları kurulmadığından 7 isteğe bağlı test atlandı. Geliştirme ortamında 155 testin tamamı atlanmadan geçti. Açılmış kaynak paketinin dosya özetleri eşleşti; sistem paketleri kullanılmadı. Bu prova tam model ortamının temiz kurulum testi olarak sunulmaz.
 
-Son kanıtlar `outputs/delivery/report.html` içinde birleştirilir; kurulum logları, video raporu, mesafe deneyi ve model testleri ayrı kaynak kayıtlarına bağlıdır.
+Son kanıtlar `outputs/delivery_2026-12/report.html` içinde birleştirilir; kurulum logları, video raporu, mesafe deneyi ve model testleri ayrı kaynak kayıtlarına bağlıdır.
 
 ## Açık sınırlar
 

@@ -32,11 +32,14 @@ Potsdam protokolü, kentsel başlangıç modeli ve kodlayıcı önce model eğit
 .\.venv\Scripts\python.exe -m pip install -r requirements-context.txt -r requirements-data.txt
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split development
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split validation
-.\.venv\Scripts\python.exe scripts/train_dense_mixed.py --output-dir outputs/dense_aerial_joint --epochs 24
+.\.venv\Scripts\python.exe scripts/train_dense_mixed.py --output-dir outputs/dense_aerial_joint --epochs 30
 .\.venv\Scripts\python.exe scripts/freeze_aerial_selection.py --study outputs/dense_aerial_joint
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split external_test
 .\.venv\Scripts\python.exe scripts/evaluate_aerial_external.py --study outputs/dense_aerial_joint --output-dir outputs/aerial_natural_external
 ```
+
+Not: Model 30 epoch eğitildi. En iyi doğrulama sonucu 21. epoch'ta (eşik 0,9) geldi ve o epoch kaydedildi; 22–30. epoch'larda eğitim kaybı düşse de doğrulama başarısı artmadı (aşırı öğrenme). Eğitim sabit tohumla (seed 42) çalıştığı için 24 ve 30 epoch'luk çalıştırmalar aynı modeli (aynı SHA256) seçer. 30 epoch kaydı: `outputs/dense_aerial_joint_e30`, dış test: `outputs/aerial_natural_external_e30`. Eğitim CPU'da yaklaşık 29 dakika sürdü.
+
 
 Her yeni deney için yeni çıktı klasörleri kullanılır. Hazır veri manifesti üzerine yazılmaz. Testin görselleri, görüntü başına ölçümleri ve özetleri dış test klasöründe report.html ve test.json olarak saklanır; eğitim klasöründeki test.json seçim dosyasına bağlanır. configs/surface_dense_aerial.json aynı yerel modelin tek görüntü/video ön elemesinde kullanılması içindir.
 

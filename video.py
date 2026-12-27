@@ -12,10 +12,11 @@ from landing_score import ScoringConfig
 from obstacle_detection import YOLOObstacleDetector
 from pipeline import FrameResult, process_frame
 from surface_classification import SurfacePredictor
+from temporal_consensus import ConsensusConfig, TemporalConsensus
 from visualization import draw_obstacles, save_image
 
 
-def render_frame(frame: FrameResult, frame_index: int):
+def render_frame(frame: FrameResult, frame_index: int, consensus=None):
     image = draw_obstacles(cv2.cvtColor(frame.preprocessing.original_bgr, cv2.COLOR_BGR2RGB), frame.obstacles)
     best = frame.scoring.best if frame.scoring is not None else None
     if best is not None:
@@ -23,16 +24,23 @@ def render_frame(frame: FrameResult, frame_index: int):
             x, y, width, height = box
             cv2.rectangle(image, (x, y), (x + width - 1, y + height - 1), color, 2)
         cv2.drawMarker(image, best.center, (255, 255, 255), cv2.MARKER_CROSS, 15, 2)
+    if consensus and consensus["center"] is not None:
+        x, y = (int(round(value)) for value in consensus["center"])
+        width, height = consensus["footprint_px"]
+        color = (40, 220, 80) if consensus["status"] == "confirmed" else (230, 220, 40)
+        cv2.rectangle(image, (x - width // 2, y - height // 2), (x + width // 2, y + height // 2), color, 3)
     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     status = frame.scoring.status if frame.scoring else "not_scored"
     cv2.rectangle(image, (0, 0), (image.shape[1], 30), (25, 25, 25), -1)
     text = f"Frame {frame_index} | {status}" + (f" | score {best.score:.3f}" if best else "")
+    if consensus:
+        text += f" | stable: {consensus['status']} ({consensus['support']})"
     cv2.putText(image, text, (8, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
     return image
 
 
-def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=None):
-    """Her seçilen karede öneriyi yeniden hesaplar; eski kare önerisi taşınmaz."""
+def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=None, consensus_config=None):
+    """Her seçilen karede öneriyi yeniden hesaplar; kararlı öneri ayrıca hizalanmış kareler arası destekle verilir."""
     if type(stride) is not int or stride < 1 or (max_frames is not None and (type(max_frames) is not int or max_frames < 1)):
         raise ValueError("Kare adımı ve azami işlenen kare sayısı pozitif tam sayı olmalı.")
     input_path, output_dir = Path(input_path), Path(output_dir)
@@ -42,6 +50,7 @@ def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=
     if input_path.resolve() == final.resolve():
         raise ValueError("Girdi video çıktı dosyasıyla aynı olamaz.")
     options = dict(options or {})
+    consensus = TemporalConsensus(consensus_config or ConsensusConfig())
     if options.get("scoring_config") is None:
         options["scoring_config"] = ScoringConfig()
     detector = options.get("obstacle_detector")
@@ -81,7 +90,9 @@ def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=
                 frame = process_frame(image, **options)
                 elapsed = perf_counter() - tick
                 processing_seconds += elapsed
-                rendered = render_frame(frame, frame_index)
+                best = frame.scoring.best
+                stable = consensus.update(image, best, frame_index)
+                rendered = render_frame(frame, frame_index, stable)
                 if writer is None:
                     shape = image.shape[:2]
                     writer = cv2.VideoWriter(str(temporary.resolve()), cv2.VideoWriter_fourcc(*"MJPG"),
@@ -93,13 +104,13 @@ def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=
                 if image.shape[:2] != shape:
                     raise ValueError("Videoda kare boyutu değişti.")
                 writer.write(rendered)
-                best = frame.scoring.best
                 selected += best is not None
                 processed += 1
                 log.write(json.dumps({"frame_index": frame_index, "timestamp_seconds": frame_index / fps,
                                       "status": frame.scoring.status, "processing_seconds": elapsed,
                                       "best": asdict(best) if best else None,
-                                      "detection_count": len(frame.obstacles.detections) if frame.obstacles else None}) + "\n")
+                                      "detection_count": len(frame.obstacles.detections) if frame.obstacles else None,
+                                      "consensus": stable}) + "\n")
                 if max_frames is not None and processed >= max_frames:
                     break
         if not processed:
@@ -118,7 +129,8 @@ def process_video(input_path, output_dir, *, options=None, stride=1, max_frames=
                    "processed_frames": processed, "selected_frames": selected, "stride": stride,
                    "source_fps": fps, "output_fps": fps / stride,
                    "processing_seconds": processing_seconds, "wall_seconds": perf_counter() - started,
-                   "processing_fps": processed / processing_seconds, "tracking_applied": False}
+                   "processing_fps": processed / processing_seconds, "tracking_applied": False,
+                   "temporal_consensus": consensus.summary(processed)}
     except Exception as error:
         (output_dir / "video_summary.json").write_text(json.dumps({"status": "failed", "error": str(error)}, indent=2), encoding="utf-8")
         raise

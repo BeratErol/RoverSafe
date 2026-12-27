@@ -1,7 +1,6 @@
 """Yoğun tahminde pencere hizalamasını ve testten önce seçim dondurmayı kontrol eder."""
 
 import importlib.util
-import json
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile

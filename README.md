@@ -1,31 +1,38 @@
 # RoverSafe
 
-[TÃ¼rkÃ§e](#tÃ¼rkÃ§e) | [English](#english)
+[Türkçe](#türkçe) | [English](#english)
 
-## TÃ¼rkÃ§e
+## Türkçe
 
-RoverSafe, drone ve Ä°HA gÃ¶rÃ¼ntÃ¼lerinden rover iÃ§in uygun baÅŸlangÄ±Ã§ alanlarÄ± belirleyen Python tabanlÄ± bir arazi analiz uygulamasÄ±dÄ±r. GÃ¶rÃ¼ntÃ¼ Ã¶zelliklerini, kullanÄ±labilir alanÄ± ve engelleri deÄŸerlendirerek aday bÃ¶lgeleri sÄ±ralar ve sonuÃ§larÄ± gÃ¶rselleÅŸtirir.
+RoverSafe, ERC ve URC gibi rover yarışmalarındaki drone keşif görevlerinden esinlenerek, drone ve İHA görüntülerinden roverın bırakılacağı ve göreve başlayacağı uygun alanı Mars benzeri engebeli arazide belirleyen Python tabanlı bir arazi analiz uygulamasıdır. Görüntü özelliklerini, kullanılabilir alanı ve engelleri değerlendirerek aday bölgeleri sıralar ve sonuçları görselleştirir.
 
-### Ã–zellikler
+### Özellikler
 
-- GÃ¶rÃ¼ntÃ¼ ve kayÄ±tlÄ± video iÅŸleme
-- GÃ¼rÃ¼ltÃ¼ azaltma, kontrast iyileÅŸtirme ve kenar/doku analizi
-- Rover ayak izi ve Ã§evre payÄ±na gÃ¶re aday alan belirleme
-- YOLO ile isteÄŸe baÄŸlÄ± nesne tespiti
-- Ã–ÄŸrenilmiÅŸ yÃ¼zey modeliyle zemin ayrÄ±mÄ±
-- YÃ¼kseklik haritasÄ±yla eÄŸim, pÃ¼rÃ¼zlÃ¼lÃ¼k ve yerel yÃ¼kseklik aralÄ±ÄŸÄ± analizi
-- Ä°zinli bÃ¶lgede alan seÃ§imi veya sabit baÅŸlangÄ±Ã§ noktasÄ±nÄ± deÄŸerlendirme
-- Ã‡Ä±kÄ±ÅŸ noktasÄ±na rota oluÅŸturma
-- BaÅŸlangÄ±Ã§â€“Ã§Ä±kÄ±ÅŸ arasÄ±nda asgari mesafe koÅŸulu ve ayak izi Ã¼zerinden ret gerekÃ§eleri
-- En kÄ±sa veya arazi maliyetini dikkate alan rota seÃ§imi
-- GeoJSON ve GeoTIFF dÄ±ÅŸa aktarÄ±mÄ±, girdi dosyalarÄ±nÄ±n SHA-256 kayÄ±tlarÄ±
-- Ä°nternetsiz metre tabanlÄ± demo ve 12 gÃ¶rev senaryosuyla doÄŸrulama
-- AynÄ± gÃ¶revde farklÄ± yÃ¶ntemleri toplu karÅŸÄ±laÅŸtÄ±rma ve ayak izi/rota etiket analizi
-- YapÄ±landÄ±rÄ±labilir parametreler ve yÃ¶ntem karÅŸÄ±laÅŸtÄ±rmalarÄ±
+- Görüntü ve kayıtlı video işleme
+- Videoda kareler arası hizalama (ORB + RANSAC) ve birkaç karede doğrulanan kararlı öneri
+- Eğik açılı karelerde gökyüzünü ve karanlık gölgeleri aday alanlardan çıkaran koruma
+- Gerçek Mars verisi: Ingenuity helikopterinin aşağı bakan kamerası ve USGS Cinder Lake krater alanı 2 cm DEM'i
+- Streamlit sunum arayüzü: canlı Mars videosu, Mars benzeri fotoğraf analizi, Dünya örnekleri ve klasik yöntemle eğitilmiş modeli karşılaştıran "Derin öğrenme" sekmesi
+- Görüntü ölçeği (metre/piksel) biliniyorsa rover, güvenlik payı ve drone bırakma hatası payının metreyle aranması
+- Elenen riskli alanların (pürüzlü/kayalık, gölge, nesne, dar alan) renkli gösterimi ve çakışmayan en iyi 3 aday
+- Görüntüden yapılan önerinin Cinder Lake yükseklik verisiyle doğrulanması
+- Gürültü azaltma, kontrast iyileştirme ve kenar/doku analizi
+- Rover ayak izi ve çevre payına göre aday alan belirleme
+- YOLO ile isteğe bağlı nesne tespiti
+- Öğrenilmiş yüzey modeliyle zemin ayrımı
+- Yükseklik haritasıyla eğim, pürüzlülük ve yerel yükseklik aralığı analizi
+- İzinli bölgede alan seçimi veya sabit başlangıç noktasını değerlendirme
+- Çıkış noktasına rota oluşturma
+- Başlangıç–çıkış arasında asgari mesafe koşulu ve ayak izi üzerinden ret gerekçeleri
+- En kısa veya arazi maliyetini dikkate alan rota seçimi
+- GeoJSON ve GeoTIFF dışa aktarımı, girdi dosyalarının SHA-256 kayıtları
+- İnternetsiz metre tabanlı demo ve 12 görev senaryosuyla doğrulama
+- Aynı görevde farklı yöntemleri toplu karşılaştırma ve ayak izi/rota etiket analizi
+- Yapılandırılabilir parametreler ve yöntem karşılaştırmaları
 
-RGB gÃ¶rÃ¼ntÃ¼ler gÃ¶rsel Ã¶n eleme iÃ§in kullanÄ±lÄ±r. Metre tabanlÄ± deÄŸerlendirme, gÃ¶rÃ¼ntÃ¼yle aynÄ± Ä±zgarada yÃ¼kseklik verisi gerektirir. Rover boyutlarÄ± ve hareket sÄ±nÄ±rlarÄ± ayarlardan belirlenir.
+RGB görüntüler görsel ön eleme için kullanılır. Metre tabanlı değerlendirme, görüntüyle aynı ızgarada yükseklik verisi gerektirir. Rover boyutları ve hareket sınırları ayarlardan belirlenir.
 
-YayÄ±mlanmÄ±ÅŸ Husky A200 boyutlarÄ± iÃ§in referans profil bulunur. Hareket sÄ±nÄ±rlarÄ± proje varsayÄ±mlarÄ±dÄ±r. Yer kamerasÄ± baÄŸlam modeli ayrÄ± sekanslarda, yoÄŸun hava modeli ayrÄ± Potsdam karosunda test edildi. DoÄŸal arazi hava deÄŸerlendirmesinde AGT-CV kayÄ±tlarÄ± kullanÄ±lÄ±r. BaÅŸarÄ± kapsamÄ± ve kabul sonuÃ§larÄ± doÄŸrulama belgelerinde ayrÄ± gÃ¶sterilir. Fiziksel saha doÄŸrulamasÄ± yapÄ±lmadÄ±. YarÄ±ÅŸma gÃ¶revi ve sÃ¼rÃ¼mÃ¼ denetlenir; bu denetim organizatÃ¶r onayÄ± deÄŸildir.
+Yayımlanmış Husky A200 boyutları için referans profil bulunur. Hareket sınırları proje varsayımlarıdır. Yer kamerası bağlam modeli ayrı sekanslarda, yoğun hava modeli ayrı Potsdam karosunda test edildi. Doğal arazi hava değerlendirmesinde AGT-CV kayıtları kullanılır. Başarı kapsamı ve kabul sonuçları doğrulama belgelerinde ayrı gösterilir. Fiziksel saha doğrulaması yapılmadı. Yarışma görevi ve sürümü denetlenir; bu denetim organizatör onayı değildir.
 
 ### Kurulum
 
@@ -36,17 +43,18 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### HÄ±zlÄ± baÅŸlangÄ±Ã§
+### Hızlı başlangıç
 
-Depodaki Ã¶rnek gÃ¶rÃ¼ntÃ¼yÃ¼ analiz etmek iÃ§in:
+Yapay deneme görüntüsünü üretip analiz etmek için:
 
 ```powershell
+.\.venv\Scripts\python.exe scripts/create_sample.py
 .\.venv\Scripts\python.exe main.py data/samples/synthetic_terrain.png --score --output-dir outputs/demo
 ```
 
-SonuÃ§lar `outputs/demo/` klasÃ¶rÃ¼ne kaydedilir.
+Sonuçlar `outputs/demo/` klasörüne kaydedilir.
 
-Metre tabanlÄ± Ã¶rnek iÃ§in (model veya veri indirmeden):
+Metre tabanlı örnek için (model veya veri indirmeden):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
@@ -54,53 +62,102 @@ Metre tabanlÄ± Ã¶rnek iÃ§in (model veya veri indirmeden):
 .\.venv\Scripts\python.exe main.py start-area --manifest outputs/sample_inputs/manifest.json --output-dir outputs/sample_result
 ```
 
-Bu Ã¶rnek sentetiktir. GerÃ§ek arazi algÄ±lama baÅŸarÄ±sÄ±nÄ± Ã¶lÃ§mez.
+Bu örnek sentetiktir. Gerçek arazi algılama başarısını ölçmez.
 
-Rota yÃ¶ntemlerini karÅŸÄ±laÅŸtÄ±ran ve 12 kabul senaryosunu Ã§alÄ±ÅŸtÄ±ran tam demo:
+Rota yöntemlerini karşılaştıran ve 12 kabul senaryosunu çalıştıran tam demo:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_demo.py --output-dir outputs/complete_demo
 ```
 
-GÃ¶rsel rapor `outputs/complete_demo/routing/report.html` yolundadÄ±r.
+Görsel rapor `outputs/complete_demo/routing/report.html` yolundadır.
 
-### Proje yapÄ±sÄ±
+Sunum arayüzü:
 
-| KlasÃ¶r | Ä°Ã§erik |
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run demo_app.py
+```
+
+### Veri seti
+
+Projede kendi topladığım bir veri seti yoktur. Bütün görüntüler internetteki açık kaynaklardan alındı. Veri setleri bu pakete ve depoya eklenmedi, aşağıdaki bağlantılardan indirilir.
+
+| Veri seti | İçerik | Projede kullanımı | Bağlantı |
+| --- | --- | --- | --- |
+| NASA Ingenuity (Mars 2020, HELI_NAV) | Mars helikopterinin 6. uçuşunda (sol 91) aşağı bakan kameranın çektiği 106 gri kare, 640×480 | Canlı Mars videosu (100 kare, 25 s) ve 6 fotoğraf | <https://mars.nasa.gov/mars2020/multimedia/raw-images/> |
+| USGS Cinder Lake Crater Field DEM | Arizona'daki kraterli analog sahanın yaklaşık 2 cm çözünürlüklü yükseklik modeli, 180 × 180 m kesit | 6 Mars tonlu görüntü ve önerilerin yükseklikle doğrulanması (25 parça) | <https://doi.org/10.5066/P13W5FTZ> |
+| AGT-CV (Drexel University) | Doğal arazide drone görüntüleri ve zemin etiketleri | Model eğitimi (32), doğrulama (16), test (16) ve 6 Dünya örneği | <https://www.cs.drexel.edu/imaple/AGT-CV/> |
+| ISPRS Potsdam | Potsdam şehrinin 5 cm çözünürlüklü hava görüntüleri ve sınıf etiketleri | Model eğitimi (196 parça), doğrulama (49 parça) ve 5 karşılaştırma örneği (ayrı 6_11 karosu) | <https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx> |
+| Kaggle Semantic Segmentation Drone Dataset | Alçaktan çekilmiş drone görüntüleri | Arayüzde 3 Dünya örneği | <https://www.kaggle.com/datasets/santurini/semantic-segmentation-drone-dataset> |
+| AeroScapes | Alçaktan çekilmiş drone görüntüleri ve etiketleri | Arayüzde 1 Dünya örneği, eski model denemeleri | <https://github.com/ishann/aeroscapes> |
+| RUGD | Doğal arazide yer kamerası görüntüleri | Yalnız ek model denemesi, arayüzde kullanılmaz | <https://rugd.vision/> |
+
+Mars videosu ve Mars tonlu Cinder Lake görüntüleri yeni bir veri seti değildir. Yukarıdaki NASA ve USGS verilerinden `scripts/prepare_mars_demo.py` ile üretilir. Her örneğin kaynağı `data/samples/*/sources.json` dosyalarında yazar. `data/samples/synthetic_terrain.png` ise `scripts/create_sample.py` ile üretilen yapay bir deneme görüntüsüdür, eğitimde veya ölçümde kullanılmaz.
+
+Arayüzün bütün örneklerini hazırlamak için (internet gerekir):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt -r requirements-context.txt -r requirements-yolo.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
+.\.venv\Scripts\python.exe scripts/download_cinder_lake.py
+.\.venv\Scripts\python.exe scripts/prepare_mars_demo.py
+.\.venv\Scripts\python.exe scripts/evaluate_cinder_lake.py
+.\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split external_test
+.\.venv\Scripts\python.exe scripts/download_kaggle_drone.py
+.\.venv\Scripts\python.exe scripts/download_aeroscapes_full.py
+.\.venv\Scripts\python.exe scripts/download_potsdam_tiles.py --archive-url "<ISPRS>" --tiles 6_11
+.\.venv\Scripts\python.exe scripts/prepare_demo_samples.py
+.\.venv\Scripts\python.exe scripts/download_yolo_model.py
+```
+
+`<ISPRS>` yerine ISPRS sayfasındaki Potsdam arşivinin indirme bağlantısı yazılır. İndirilemeyen veri setinin örnekleri atlanır, arayüzün diğer bölümleri çalışır. "Derin öğrenme" sekmesi için eğitilmiş model de gerekir, eğitim adımları [model eğitimi belgesindedir](docs/MODEL_EGITIMI.md).
+
+### Proje yapısı
+
+| Klasör | İçerik |
 | --- | --- |
-| `configs/` | Ä°ÅŸlem ve deney ayarlarÄ± |
-| `data/` | Ã–rnek gÃ¶rÃ¼ntÃ¼, veri kaynaklarÄ± ve manifestler |
-| `models/` | Model aÃ§Ä±klamalarÄ± ve eÄŸitim kayÄ±tlarÄ± |
-| `scripts/` | Veri hazÄ±rlama, eÄŸitim ve deney araÃ§larÄ± |
+| `configs/` | İşlem ve deney ayarları |
+| `data/` | Örnek görüntü, veri kaynakları ve manifestler |
+| `models/` | Model açıklamaları ve eğitim kayıtları |
+| `scripts/` | Veri hazırlama, eğitim ve deney araçları |
 | `tests/` | Otomatik testler |
-| `outputs/` | Ã‡alÄ±ÅŸtÄ±rma Ã§Ä±ktÄ±larÄ± |
+| `outputs/` | Çalıştırma çıktıları |
 
-### DokÃ¼mantasyon
+### Dokümantasyon
 
-- [KullanÄ±m ve Ã§alÄ±ÅŸma seÃ§enekleri](docs/KULLANIM.md)
-- [GeliÅŸtirme planÄ± ve tamamlanma Ã¶lÃ§Ã¼tleri](docs/GELISTIRME_PLANI.md)
-- [AÃ§Ä±k rover projeleri ve tasarÄ±m kararlarÄ±](docs/ARASTIRMA_VE_TASARIM.md)
-- [Veri kaynaklarÄ±](data/SOURCES.md)
+- [Kullanım ve çalışma seçenekleri](docs/KULLANIM.md)
+- [Geliştirme planı ve tamamlanma ölçütleri](docs/GELISTIRME_PLANI.md)
+- [Açık rover projeleri ve tasarım kararları](docs/ARASTIRMA_VE_TASARIM.md)
+- [Veri kaynakları](data/SOURCES.md)
 - [Modeller](models/README.md)
 - [Model eğitimi ve yöntem karşılaştırması](docs/MODEL_EGITIMI.md)
 - [Doğal arazi drone verisiyle değerlendirme](docs/DOGAL_ARAZI_DOGRULAMA.md)
-- [Model doÄŸrulama ve deney sonuÃ§larÄ±](docs/MODEL_DOGRULAMA.md)
-- [YarÄ±ÅŸma kapsamÄ± ve referans rover](docs/YARISMA_UYUMU.md)
-- [Hava modeli ve gerÃ§ek veriyle uÃ§tan uca doÄŸrulama](docs/HAVA_DOGRULAMA.md)
-- [SonuÃ§ raporu, performans ve teslim kontrolÃ¼](docs/SONUC_RAPORU.md)
-- [Sunum metni ve demo akÄ±ÅŸÄ±](docs/SUNUM.md)
+- [Model doğrulama ve deney sonuçları](docs/MODEL_DOGRULAMA.md)
+- [Yarışma kapsamı ve referans rover](docs/YARISMA_UYUMU.md)
+- [Hava modeli ve gerçek veriyle uçtan uca doğrulama](docs/HAVA_DOGRULAMA.md)
+- [Sonuç raporu, performans ve teslim kontrolü](docs/SONUC_RAPORU.md)
+- [Sunum metni ve demo akışı](docs/SUNUM.md)
+- [Kod rehberi: hangi dosya ne yapar](docs/KOD_REHBERI.md)
 
-BÃ¼yÃ¼k veri dosyalarÄ±, model aÄŸÄ±rlÄ±klarÄ± ve Ã¼retilen Ã§Ä±ktÄ±lar depoya eklenmez.
+Veri setleri, model ağırlıkları ve üretilen çıktılar depoya eklenmez.
 
 ---
 
 ## English
 
-RoverSafe is a Python-based terrain analysis application that identifies suitable starting areas for rovers from drone and UAV imagery. It evaluates image features, available space, and obstacles to rank candidate regions and visualize the results.
+RoverSafe is a Python-based terrain analysis application that, inspired by drone scouting in rover competitions such as ERC and URC, identifies where a rover should be dropped to start its mission on rugged, Mars-like terrain using drone and UAV imagery. It evaluates image features, available space, and obstacles to rank candidate regions and visualize the results.
 
 ### Features
 
 - Image and recorded video processing
+- Frame-to-frame alignment (ORB + RANSAC) and a stable proposal confirmed over several frames in video
+- Guards that remove sky in oblique frames and dark shadows from candidates
+- Real Mars and analog data: Ingenuity helicopter nadir navigation camera and the USGS Cinder Lake crater field 2 cm DEM
+- A Streamlit demo: live Mars video, Mars-like photo analysis, Earth samples, and a deep learning tab comparing the classic method with the trained model
+- Metric search when the image scale (metres/pixel) is known: rover size, safety margin and drone drop-error margin
+- Coloured display of rejected risky areas (rough/rocky, shadow, object, too narrow) and the top 3 non-overlapping candidates
+- Validation of image-only proposals against the Cinder Lake elevation model
 - Noise reduction, contrast enhancement, and edge/texture analysis
 - Candidate region extraction based on rover footprint and clearance margin
 - Optional object detection with YOLO
@@ -130,9 +187,10 @@ python -m venv .venv
 
 ### Quick start
 
-Analyze the sample image included in the repository:
+Generate and analyze the synthetic test image:
 
 ```powershell
+.\.venv\Scripts\python.exe scripts/create_sample.py
 .\.venv\Scripts\python.exe main.py data/samples/synthetic_terrain.png --score --output-dir outputs/demo
 ```
 
@@ -155,6 +213,47 @@ Run the complete demo to compare routing methods and execute 12 acceptance scena
 ```
 
 The visual report is saved to `outputs/complete_demo/routing/report.html`.
+
+Demo interface:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run demo_app.py
+```
+
+### Dataset
+
+I did not collect a dataset of my own. All imagery comes from public sources on the internet. The datasets are not included in this package or repository; download them from the links below.
+
+| Dataset | Contents | Use in the project | Link |
+| --- | --- | --- | --- |
+| NASA Ingenuity (Mars 2020, HELI_NAV) | 106 greyscale 640×480 nadir frames from the Mars helicopter's flight 6 (sol 91) | Live Mars video (100 frames, 25 s) and 6 photos | <https://mars.nasa.gov/mars2020/multimedia/raw-images/> |
+| USGS Cinder Lake Crater Field DEM | About 2 cm elevation model of a cratered analog site in Arizona, 180 × 180 m clip | 6 Mars-tinted images and elevation-based validation (25 tiles) | <https://doi.org/10.5066/P13W5FTZ> |
+| AGT-CV (Drexel University) | Drone images of natural terrain with ground labels | Model training (32), validation (16), test (16) and 6 Earth samples | <https://www.cs.drexel.edu/imaple/AGT-CV/> |
+| ISPRS Potsdam | 5 cm aerial imagery of the city of Potsdam with class labels | Model training (196 patches), validation (49 patches) and 5 comparison samples (separate tile 6_11) | <https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx> |
+| Kaggle Semantic Segmentation Drone Dataset | Low-altitude drone images | 3 Earth samples in the demo | <https://www.kaggle.com/datasets/santurini/semantic-segmentation-drone-dataset> |
+| AeroScapes | Low-altitude drone images with labels | 1 Earth sample in the demo, earlier model experiments | <https://github.com/ishann/aeroscapes> |
+| RUGD | Ground-camera images of natural terrain | Additional model experiment only, not used in the demo | <https://rugd.vision/> |
+
+The Mars video and the Mars-tinted Cinder Lake images are not a new dataset. `scripts/prepare_mars_demo.py` generates them from the NASA and USGS data above. The source of each sample is listed in `data/samples/*/sources.json`. `data/samples/synthetic_terrain.png` is an artificial test image generated by `scripts/create_sample.py`; it is not used for training or measurement.
+
+To prepare every sample of the demo (requires internet access):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt -r requirements-context.txt -r requirements-yolo.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
+.\.venv\Scripts\python.exe scripts/download_cinder_lake.py
+.\.venv\Scripts\python.exe scripts/prepare_mars_demo.py
+.\.venv\Scripts\python.exe scripts/evaluate_cinder_lake.py
+.\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split external_test
+.\.venv\Scripts\python.exe scripts/download_kaggle_drone.py
+.\.venv\Scripts\python.exe scripts/download_aeroscapes_full.py
+.\.venv\Scripts\python.exe scripts/download_potsdam_tiles.py --archive-url "<ISPRS>" --tiles 6_11
+.\.venv\Scripts\python.exe scripts/prepare_demo_samples.py
+.\.venv\Scripts\python.exe scripts/download_yolo_model.py
+```
+
+Replace `<ISPRS>` with the download link of the Potsdam archive from the ISPRS page. Samples of datasets that cannot be downloaded are skipped, and the other sections of the demo still work. The "Derin öğrenme" (deep learning) tab also needs the trained model; see [model training](docs/MODEL_EGITIMI.md) (Turkish).
 
 ### Project structure
 
@@ -181,5 +280,6 @@ The visual report is saved to `outputs/complete_demo/routing/report.html`.
 - [Aerial models and real-data end-to-end validation (Turkish)](docs/HAVA_DOGRULAMA.md)
 - [Results, performance and delivery checks (Turkish)](docs/SONUC_RAPORU.md)
 - [Presentation notes and demo sequence (Turkish)](docs/SUNUM.md)
+- [Code guide (Turkish)](docs/KOD_REHBERI.md)
 
-Large datasets, model weights, and generated outputs are not included in the repository.
+Datasets, model weights, and generated outputs are not included in the repository.

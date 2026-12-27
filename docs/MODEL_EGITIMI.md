@@ -39,10 +39,10 @@ Her modelin kendi selection.json dosyası gerekir; karşılaştırıcı kayıtl�
 
 Karşılaştırma aynı 49 test penceresinde 20 piksel kenar dışlamasıyla yapılmıştır. Mimari ve geliştirme verisi birlikte değiştiğinden fark yalnız mimari etkisi sayılmaz. Precision yükselmiş, recall düşmüştür. Semantik hedef sınıfı fiziksel sürülebilirlik etiketi değildir.
 
-Model ağırlıkları, kodlayıcı ve büyük veriler depoda bulunmaz. Yerel kayıtlarda plan.json, training.json, selection.json, test.json ve karşılaştırma summary.json/report.html bulunur. configs/surface_dense_urban.json bu yerel ağırlıklar hazırlandıktan sonra kullanılır:
+Model ağırlıkları, kodlayıcı ve büyük veriler depoda bulunmaz. Yerel kayıtlarda plan.json, training.json, selection.json, test.json ve karşılaştırma summary.json/report.html bulunur. Kentsel model profili Aralık 2026'da kapsamdan çıkarıldı; çalıştırma örneği birleşik hava modeli profiliyle verilir (`outputs/dense_aerial_joint` hazırlandıktan sonra):
 
 ```powershell
-.\.venv\Scripts\python.exe main.py data/samples/synthetic_terrain.png --config configs/surface_dense_urban.json --output-dir outputs/model_smoke
+.\.venv\Scripts\python.exe main.py data/samples/synthetic_terrain.png --config configs/surface_dense_aerial.json --output-dir outputs/model_smoke
 ```
 
 Sentetik görüntü komutu yalnız çalıştırma örneğidir, doğruluk ölçümü değildir. Gerçek görüntüde aynı komuta uygun görüntü yolu verilir.

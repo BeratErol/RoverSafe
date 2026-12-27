@@ -14,6 +14,11 @@ RoverSafe, havadan görüntülenen arazide rover için başlangıç alanı öner
 | Aday bölge ve görsel puanlama | Uygulandı | Tam rover ayak izi, çevre payı, aday yoksa çekimser karar |
 | Nesne ve zemin ayrımı | Uygulandı; saha doğruluğu sınırlı | YOLO, renk/doku modelleri ve yoğun hava modelleri; model/eşik kaydı |
 | Görüntü ve kayıtlı video | Uygulandı | Ortak kare akışı, JSONL kayıtları ve video testleri |
+| Videoda kararlı öneri | Uygulandı | ORB + RANSAC kare hizalaması, 3 karelik onay histerezisi, dejenere hizalama reddi; doğal arazi videosunda kayma 9,2 → 3,2 px |
+| Eğik açı koruması | Uygulandı | Üst kenara bağlı gökyüzü bölgesi aday alandan çıkarılır; tepeden görüntüde etkisiz olduğu test edildi |
+| Sunum arayüzü | Uygulandı | Streamlit; görüntü, video (kayıtlı sonuç açma dahil) ve metre tabanlı görev sekmeleri; arayüz testi |
+| Mars ve analog veri | Uygulandı | Ingenuity 6. uçuş videosu (106 kare) ve Cinder Lake 2 cm DEM görevi; gölge hata modu ve koruması |
+| Canlı video arayüzü | Uygulandı | Video oynarken saniye saniye analiz, onaylı kutunun kareler arasında taşınması; YOLO varsayılan açık |
 | Metre tabanlı değerlendirme | Uygulandı | Eğim, düzlem kalıntısı, yerel yükseklik aralığı; CRS/ızgara/çözünürlük denetimi |
 | Görev ve rota | Uygulandı | İzinli alan, tam başlangıç ayak izi, sabit nokta korunması, dört komşulu A* |
 | Arazi maliyetli rota | Uygulandı | Rover ayak izinde en kötü arazi şiddeti, engel yakınlığı, ağırlıklı A*, bağımsız Dijkstra testi |
@@ -34,7 +39,7 @@ RoverSafe, havadan görüntülenen arazide rover için başlangıç alanı öner
 2. **Tekrar üretilebilir örnek:** Ağsız veri üretimi ve bir komutla çalıştırılabilir görev örneği sağla. Tamamlandı.
 3. **Hata senaryoları:** Düz zemin, dolaşılabilir engel, kapalı duvar, dar geçit, küçük başlangıç bölgesi, dik zemin, eksik yükseklik, hata sınırı, yasak çıkış, eksik çıkış, kabul/reddedilen sabit başlangıç. Tamamlandı.
 4. **Çıktı ve denetim:** JSON, PNG, NPZ, GeoJSON ve GeoTIFF; kullanılan girdilerin özetleri; başarısız tekrar çalıştırmada eski sonucu geçersizleştirme. Tamamlandı.
-5. **Gerçek veri kontrolü:** İlk modellerin ret sonuçları korunur. Yoğun kentsel model + YOLO, ayrı geniş bölge görevinde aday seçti; 5 metre başlangıç–çıkış ayrımıyla 6,05 metre rota üretti. Birleşik modelin doğal arazi test koşulları geçti; kentsel görevlerdeki retleri ayrıca kayıtlıdır. Sabit görevler ve model kapsamları birleştirilerek başarı gösterilmez.
+5. **Gerçek veri kontrolü:** İlk modellerin ret sonuçları korunur. Birleşik modelin doğal arazi test koşulları geçti. Mars analoğu Cinder Lake sahasında görüntüden yapılan en iyi öneri, yükseklik verisine göre 25 parçanın 25'inde güvenliydi.
 6. **Bağımsız saha kabulü:** Yeni sahada görev maskeleri ve çıkış, planlayıcının sonucundan bağımsız tanımlanır. Rover ölçüleri, zemin etiketleri ve yükseklik doğruluğu doğrulanır. Bu girdiler olmadan tamamlandı sayılmaz.
 
 ## Deney protokolü
@@ -65,19 +70,18 @@ Yeni saha girdisi için gerekenler: aynı ızgarada ortofoto ve metre cinsinden 
 | 4 | Rover ve yükseklik profili | Referans kapsamı tamamlandı; fiziksel hareket limitleri/sensör kalibrasyonu yok |
 | 5 | Video ve çalışma süresi | Tamamlandı: aynı gerçek video, iki profil, iki kare adımı, üç tekrar ve yeniden okuma |
 | 6 | Bağımsız saha değerlendirmesi | Ayrı doğal drone sekansı ölçüldü; coğrafi bağımsızlık ve fiziksel kabul doğrulanmadı |
+| 8 | Kapsam eksikleri (Aralık 2026) | Tamamlandı: metre ölçekli rover + bırakma payı, risk katmanı, ilk 3 aday, Cinder Lake DEM doğrulaması (en iyi öneri 25/25 güvenli) |
 | 7 | Tekrar kurulum ve teslim kontrolü | Tamamlandı: ayrı ortam ve açılmış kaynak paketi, kullanım/sonuç raporu ve sunum metni |
 
 Commit mesajları İngilizcedir. Yalnızca gerçek değişiklik varsa commit hazırlanır. Kullanıcının commit mesajını onaylama tercihi korunur.
 
-Yazılım teslim provasının kanıtları `outputs/delivery/report.html` içinde toplanır. Temiz ortamda 139 test geçti, isteğe bağlı Torch bağımlılığı olmayan 6 test açıkça atlandı; geliştirme ortamında 145 testin tamamı geçti. Kaynak paketinin ayrı kopyasında dosya özetleri eşleşti; sistem paketleri kullanılmadı. GitHub CI yapılandırması yerel prova yerine uzakta çalıştırılmış sayılmaz. Fiziksel kabul, mevcut veri ve donanımla tamamlanmış olarak işaretlenmez.
+Yazılım teslim provasının kanıtları `outputs/delivery_2026-12/report.html` içinde toplanır. Temiz ortamda 148 test geçti; isteğe bağlı Torch (3) ve bağlam modeli (4) bağımlılıkları kurulmadığı için 7 test açıkça atlandı. Geliştirme ortamında 155 testin tamamı atlanmadan geçti. Kaynak paketinin ayrı kopyasında dosya özetleri eşleşti; sistem paketleri kullanılmadı. GitHub CI yapılandırması yerel prova yerine uzakta çalıştırılmış sayılmaz. Fiziksel kabul, mevcut veri ve donanımla tamamlanmış olarak işaretlenmez.
 
 ## Açık kısıtlar
 
-Yerel doğrulamada 145 otomatik test ve 12 sentetik görev kontrolü geçti. Sentetik görev sayısı, bu kontrolleri de içeren test sayısından ayrı bir yazılım kabul özetidir; bağımsız saha sayısı değildir. Husky A200 yayımlanmış boyutlarıyla iki rota yöntemi ve aynı 12 senaryo ayrıca çalıştırıldı.
+Yerel doğrulamada 155 otomatik test ve 12 sentetik görev kontrolü geçti. Sentetik görev sayısı, bu kontrolleri de içeren test sayısından ayrı bir yazılım kabul özetidir; bağımsız saha sayısı değildir. Husky A200 yayımlanmış boyutlarıyla iki rota yöntemi ve aynı 12 senaryo ayrıca çalıştırıldı.
 
-Asgari başlangıç–çıkış mesafesi ve ayak izi ret tanıları eklendi. Dört sentetik ve 16 gerçek veri analiziyle mesafe koşulları ve GeoTIFF/NPZ çıktı tutarlılığı kontrol edildi. Aynı kentsel görevde model + YOLO, 5 metre ayrım koşuluna 6,05 metrelik rota verdi; 20 metre koşulunda öneri üretmedi. Model/eşik veya fiziksel sınırlar gevşetilmedi. Bu tekrarlar bağımsız yeni saha sayılmaz; ayrıntılar [hava doğrulama belgesindedir](HAVA_DOGRULAMA.md).
-
-Toplu akış ayrıca dört sabit Potsdam görevi üzerinde iki yöntemle ve önceden incelenmiş dört referans destekli demo üzerinde üç yöntemle çalıştırıldı. Toplam 20 analiz kaydı üretildi. Sabit görevlerde iki yöntem de çıkışları reddetti. Referans destekli demoların dördünde referans aday seçerken AeroScapes modeli birinde, Potsdam modeli hiçbirinde öneri verdi. Bu sonuçlar algılama/alan aktarımı sınırlamasını gösterir; test eşiklerini sonuca göre değiştirmek için kullanılmaz. Bu görüntüler bağımsız yarışma sahaları değildir.
+Asgari başlangıç–çıkış mesafesi ve ayak izi ret tanıları eklendi; sentetik görevlerde mesafe koşulları ve GeoTIFF/NPZ çıktı tutarlılığı kontrol edildi. Kentsel (Potsdam) ortofoto üzerinde rover başlangıç/rota görevleri, projenin Mars odaklı kapsamı dışında kaldığı için Aralık 2026'da kaldırıldı. Potsdam karoları yalnız hava modelinin eğitim ve doğrulama verisi olarak kullanılmaya devam eder.
 
 Referans rover boyutları üretici kaynağıyla eşleştirildi; hareket sınırları varsayım olarak kaldı. ERC ve URC sürümlerindeki görev kapsamı kodda ayrıldı; bu, bütün yarışma kurallarının denetimi değildir. Doğal arazi yer kamerası bağlam modeli, yoğun kentsel hava modeli ve birleşik hava modeli kendi doğrulama/test koşullarını geçti. Hava testinde AGT-CV Riverbank sekansı eğitim ve doğrulamadan ayrı tutuldu. Ayrıntılı veri ayrımları, sonuçlar ve tekrar üretim [model doğrulama belgesindedir](MODEL_DOGRULAMA.md).
 

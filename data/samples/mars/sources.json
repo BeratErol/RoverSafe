@@ -1,0 +1,74 @@
+[
+  {
+    "file": "ingenuity_ucus6_kare005.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019199_331ECM_N0060001HELI03539_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity navigation camera, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "ingenuity_ucus6_kare035.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019208_288ECM_N0060001HELI03809_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity navigation camera, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "ingenuity_ucus6_kare065.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019217_245ECM_N0060001HELI04079_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity navigation camera, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "cinder_lake_kayalik_bati.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Hillshade with Mars-like tint"
+  },
+  {
+    "file": "cinder_lake_krater_alani.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Hillshade with Mars-like tint"
+  },
+  {
+    "file": "cinder_lake_kaya_kumeleri.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Hillshade with Mars-like tint"
+  },
+  {
+    "file": "cinder_lake_karisik_arazi.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Hillshade with Mars-like tint"
+  },
+  {
+    "file": "ingenuity_ucus6_kare020.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019203_821ECM_N0060001HELI03674_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity seyir kamerası, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "ingenuity_ucus6_kare050.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019212_768ECM_N0060001HELI03944_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity seyir kamerası, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "ingenuity_ucus6_kare080.png",
+    "source": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00091/ids/edr/browse/heli/HNM_0091_0675019221_730ECM_N0060001HELI04214_0000LUJ02.png",
+    "note": "NASA/JPL-Caltech Ingenuity seyir kamerası, sol 91",
+    "ground_resolution_m": 0.036
+  },
+  {
+    "file": "cinder_lake_taslik_guney_bati.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Yükseklik verisinden Mars tonlu gölgelendirme"
+  },
+  {
+    "file": "cinder_lake_orta_alan.png",
+    "source": "USGS Cinder Lake UAS DEM, doi:10.5066/P13W5FTZ (CC0)",
+    "ground_resolution_m": 0.084,
+    "note": "Yükseklik verisinden Mars tonlu gölgelendirme"
+  }
+]

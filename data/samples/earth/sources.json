@@ -1,0 +1,52 @@
+[
+  {
+    "file": "agt_cv_cayir_alani.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000320 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "agt_cv_cayir_ve_yol.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000370 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "agt_cv_citi_alan.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000520 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "agt_cv_kamyon_ve_cayir.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000470 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "agt_cv_agaclik_ve_cayir.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000270 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "agt_cv_yol_ve_kamyon.png",
+    "source": "AGT-CV, Drexel University, sequence 20260318_140904, drone_frame_000420 (external test)",
+    "url": "https://www.cs.drexel.edu/imaple/AGT-CV/"
+  },
+  {
+    "file": "drone_bahce_ve_yol.png",
+    "source": "kaggle_drone, 446.png",
+    "url": "https://www.kaggle.com/datasets/santurini/semantic-segmentation-drone-dataset"
+  },
+  {
+    "file": "drone_cadde_ve_araclar.png",
+    "source": "kaggle_drone, 526.png",
+    "url": "https://www.kaggle.com/datasets/santurini/semantic-segmentation-drone-dataset"
+  },
+  {
+    "file": "drone_bicilmis_cim.png",
+    "source": "kaggle_drone, 179.png",
+    "url": "https://www.kaggle.com/datasets/santurini/semantic-segmentation-drone-dataset"
+  },
+  {
+    "file": "drone_yesil_alan.png",
+    "source": "aeroscapes, 040002_038.jpg",
+    "url": "https://github.com/ishann/aeroscapes"
+  }
+]

@@ -47,7 +47,7 @@ class PotsdamMissionTests(unittest.TestCase):
             self.assertEqual(predicted['surface']['threshold'],.9)
             self.assertFalse(any('label' in name for name in predicted['source_sha256']))
             published=Path(__file__).resolve().parents[1]/'configs/rover_husky_a200.json'
-            other=prepare(source,root/'husky',config,model,selection,protocol,rover_profile_path=published)
+            prepare(source,root/'husky',config,model,selection,protocol,rover_profile_path=published)
             husky=json.loads((root/'husky/one/predicted.json').read_text(encoding='utf-8'))
             self.assertEqual(husky['rover']['width_m'],.67)
             self.assertIn('manufacturer_published',husky['rover_profile_provenance'])
