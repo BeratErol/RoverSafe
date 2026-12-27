@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import cv2
 import numpy as np
-from configuration import load_config
-from evaluation import aggregate, evaluate_result, load_manifest, read_labels
-from obstacle_detection import YOLOObstacleDetector
-from pipeline import process_frame
-from preprocessing import read_image
-from surface_classification import SurfacePredictor
-from visualization import save_scoring_results
+from roversafe.configuration import load_config
+from roversafe.evaluation import aggregate, evaluate_result, load_manifest, read_labels
+from roversafe.obstacle_detection import YOLOObstacleDetector
+from roversafe.pipeline import process_frame
+from roversafe.preprocessing import read_image
+from roversafe.surface_classification import SurfacePredictor
+from roversafe.visualization import save_scoring_results
 
 
 def perturb(image, method):

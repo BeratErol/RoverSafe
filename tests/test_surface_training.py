@@ -7,17 +7,17 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 from PIL import Image
-from surface_classification import MULTISCALE_VERSION, feature_grid, SurfaceConfig, SurfacePredictor
+from roversafe.surface_classification import MULTISCALE_VERSION, feature_grid, SurfaceConfig, SurfacePredictor
 from scripts.improve_surface import choose
-from rugd_data import load_manifest
-from potsdam_data import sha256
-from configuration import cli_defaults
+from roversafe.rugd_data import load_manifest
+from roversafe.potsdam_data import sha256
+from roversafe.configuration import cli_defaults
 
 class SurfaceTrainingTests(unittest.TestCase):
     def test_context_training_freezes_selection_before_test(self):
         from types import SimpleNamespace
         from scripts.train_context_surface import study
-        from rugd_data import iter_samples
+        from roversafe.rugd_data import iter_samples
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             records = []
@@ -60,7 +60,7 @@ class SurfaceTrainingTests(unittest.TestCase):
     def test_context_encoder_checks_hash_and_feature_shape(self):
         import torch
         from torchvision.models import resnet18
-        from context_features import ContextEncoder
+        from roversafe.context_features import ContextEncoder
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'encoder.pth'
             torch.manual_seed(42)

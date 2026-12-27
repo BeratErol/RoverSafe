@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from landing_score import ScoringConfig
-from pipeline import process_frame
-from sky_guard import detect_sky
+from roversafe.landing_score import ScoringConfig
+from roversafe.pipeline import process_frame
+from roversafe.sky_guard import detect_sky
 
 
 def oblique_frame():
@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
 class ShadowGuardTests(unittest.TestCase):
     def test_dark_shadow_is_excluded_and_never_proposed(self):
-        from sky_guard import detect_shadow
+        from roversafe.sky_guard import detect_shadow
         rng = np.random.default_rng(3)
         image = rng.integers(120, 200, (240, 320, 3), dtype=np.uint8)  # dokulu, aydınlık zemin
         image[60:200, 80:260] = (12, 12, 12)  # düz ve karanlık gölge
@@ -64,6 +64,6 @@ class ShadowGuardTests(unittest.TestCase):
             self.assertFalse((60 <= frame.scoring.best.center[1] < 200) and (80 <= frame.scoring.best.center[0] < 260))
 
     def test_uniformly_lit_ground_has_no_shadow(self):
-        from sky_guard import detect_shadow
+        from roversafe.sky_guard import detect_shadow
         image = np.full((120, 160, 3), 140, dtype=np.uint8)
         self.assertFalse(detect_shadow(image).oblique_view)

@@ -9,10 +9,10 @@ from unittest.mock import patch
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
-from geospatial_io import load_manifest
-from obstacle_detection import ObstacleDetectionError
-from start_area_cli import run
-from start_area_perception import estimate_surfaces
+from roversafe.geospatial_io import load_manifest
+from roversafe.obstacle_detection import ObstacleDetectionError
+from roversafe.start_area_cli import run
+from roversafe.start_area_perception import estimate_surfaces
 from scripts.run_start_area_comparison import semantic_metrics
 
 
@@ -36,7 +36,7 @@ class StartPerceptionTests(unittest.TestCase):
         predictor = self.predictor(score)
         captured = []
         predictor.predict = lambda image: (captured.append(image.copy()) or SimpleNamespace(probability=score))
-        with patch('start_area_perception.SurfacePredictor',return_value=predictor):
+        with patch('roversafe.start_area_perception.SurfacePredictor',return_value=predictor):
             result = estimate_surfaces(data,Path('example/manifest.json'))
         np.testing.assert_array_equal(captured[0][0,0], [0,0,200])
         self.assertFalse(result.ground[:,:40].any())
@@ -48,7 +48,7 @@ class StartPerceptionTests(unittest.TestCase):
     def test_invalid_scores_fail_without_fallback(self):
         data = self.inputs()
         for score in (np.full((120,160),np.nan), np.full((120,160),1.1),np.ones((10,10))):
-            with patch('start_area_perception.SurfacePredictor',return_value=self.predictor(score)):
+            with patch('roversafe.start_area_perception.SurfacePredictor',return_value=self.predictor(score)):
                 with self.assertRaises(ValueError):
                     estimate_surfaces(data,'manifest.json')
 
@@ -56,7 +56,7 @@ class StartPerceptionTests(unittest.TestCase):
         data = self.inputs()
         data.manifest['surface_selection'] = {'split':'validation','model_sha256':'fixture_hash','threshold':.6,
                                               'feature_grid_step':4}
-        with patch('start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))):
+        with patch('roversafe.start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))):
             self.assertEqual(estimate_surfaces(data,'manifest.json').metadata['surface_selection']['threshold'],.6)
             for key,value in (('threshold',.5),('model_sha256','other_model'),('split','test'),('feature_grid_step',8)):
                 old = data.manifest['surface_selection'][key]
@@ -72,8 +72,8 @@ class StartPerceptionTests(unittest.TestCase):
         blocked[:,79:82] = True
         detection = SimpleNamespace(exclusion_mask=blocked,model_sha256='yolo_hash',
                                    ultralytics_version='fixture',inference_seconds=.01,detections=[])
-        with patch('start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))), \
-             patch('start_area_perception.YOLOObstacleDetector') as detector:
+        with patch('roversafe.start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))), \
+             patch('roversafe.start_area_perception.YOLOObstacleDetector') as detector:
             detector.return_value.detect.return_value = detection
             result = estimate_surfaces(data,'manifest.json')
             self.assertEqual(detector.call_args.args[0].margin,5)
@@ -107,7 +107,7 @@ class StartPerceptionTests(unittest.TestCase):
             root = Path(directory)
             spec,path = self.make_fixture(root)
             self.assertIsNone(load_manifest(path).ground)
-            with patch('start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))):
+            with patch('roversafe.start_area_perception.SurfacePredictor',return_value=self.predictor(np.ones((120,160)))):
                 accepted = run(path,root/'accepted')
                 self.assertEqual(accepted['status'],'fixed_start_accepted')
                 self.assertEqual(accepted['perception']['ground_mode'],'predicted')
@@ -117,7 +117,7 @@ class StartPerceptionTests(unittest.TestCase):
                 blocked[:,79:82] = True
                 detection = SimpleNamespace(exclusion_mask=blocked,model_sha256='fixture',
                               ultralytics_version='fixture',inference_seconds=.01,detections=[])
-                with patch('start_area_perception.YOLOObstacleDetector') as detector:
+                with patch('roversafe.start_area_perception.YOLOObstacleDetector') as detector:
                     detector.return_value.detect.return_value = detection
                     rejected = run(path,root/'rejected')
                     self.assertEqual(rejected['status'],'fixed_start_rejected')

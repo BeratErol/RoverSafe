@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.prepare_potsdam_missions import prepare
 from scripts.create_native_start_manifest import create
-from start_area_batch import run_batch
+from roversafe.start_area_batch import run_batch
 
 
 def run(study,missions,inputs,output):

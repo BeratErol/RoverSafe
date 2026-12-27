@@ -10,8 +10,8 @@ import numpy as np
 import rasterio
 from scripts.create_start_area_sample import prepare
 from scripts.verify_start_area import verify
-from start_area_batch import run_batch
-from rover_profile import RoverProfile
+from roversafe.start_area_batch import run_batch
+from roversafe.rover_profile import RoverProfile
 
 
 def run_demo(output, rover_profile_path=None):

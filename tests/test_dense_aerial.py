@@ -7,23 +7,23 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
-from dense_surface import DenseSurfacePredictor,DENSE_VERSION
-from potsdam_data import sha256
+from roversafe.dense_surface import DenseSurfacePredictor,DENSE_VERSION
+from roversafe.potsdam_data import sha256
 
 
 class DenseAerialTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec('torchvision'),'İsteğe bağlı bağlam bağımlılıkları yok')
     def test_binary_dense_bundle_loads_through_shared_surface_api(self):
         import torch
-        from dense_surface import make_head
-        from surface_classification import SurfaceConfig,SurfacePredictor
+        from roversafe.dense_surface import make_head
+        from roversafe.surface_classification import SurfaceConfig,SurfacePredictor
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'model.pth'
             torch.save({'feature_version':DENSE_VERSION,'viewpoint':'aerial','num_classes':2,
                         'encoder_sha256':'fixed','head':make_head(2).state_dict(),
                         'mean':torch.zeros(1,419,1,1),'std':torch.ones(1,419,1,1)},path)
             fake=SimpleNamespace(sha256='fixed',features=lambda image,step:np.zeros((16,16,419),'float32'))
-            with patch('context_features.ContextEncoder',return_value=fake) as encoder:
+            with patch('roversafe.context_features.ContextEncoder',return_value=fake) as encoder:
                 predictor=SurfacePredictor(SurfaceConfig(model_path=str(path),encoder_path='encoder.pth',expected_viewpoint='aerial'))
                 result=predictor.predict(np.zeros((64,64,3),'uint8'))
                 self.assertEqual(result.probability.shape,(64,64))
@@ -72,7 +72,7 @@ class DenseAerialTests(unittest.TestCase):
             prediction=SimpleNamespace(probability=np.full((96,96),.1,'float32'))
             with patch('scripts.train_dense_aerial.ContextEncoder',return_value=fake),\
                     patch('scripts.train_dense_aerial.iter_patches',side_effect=iterator),\
-                    patch('surface_classification.SurfacePredictor',return_value=SimpleNamespace(predict=lambda image:prediction)):
+                    patch('roversafe.surface_classification.SurfacePredictor',return_value=SimpleNamespace(predict=lambda image:prediction)):
                 result=study(protocol,weights,output,epochs=1)
             self.assertEqual(seen,['development','validation','test'])
             self.assertEqual(result['selection_sha256'],sha256(output/'selection.json'))

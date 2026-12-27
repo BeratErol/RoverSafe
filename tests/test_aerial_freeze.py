@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 import cv2
 import numpy as np
-from potsdam_data import sha256
+from roversafe.potsdam_data import sha256
 
 
 @unittest.skipUnless(importlib.util.find_spec('torch'),'İsteğe bağlı torch yok')

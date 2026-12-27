@@ -32,10 +32,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from elevation_analysis import analyze_elevation  # noqa: E402
-from ground_scale import GroundScale  # noqa: E402
-from pipeline import process_frame  # noqa: E402
-from risk_overlay import render_risk, top_candidates  # noqa: E402
+from roversafe.elevation_analysis import analyze_elevation  # noqa: E402
+from roversafe.ground_scale import GroundScale  # noqa: E402
+from roversafe.pipeline import process_frame  # noqa: E402
+from roversafe.risk_overlay import render_risk, top_candidates  # noqa: E402
 
 DEFAULT_DEM = ROOT / "data/datasets/cinder_lake/cinder_lake_dem_2023_clip_454000_3907000_180m.tif"
 

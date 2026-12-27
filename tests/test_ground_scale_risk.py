@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from ground_scale import GroundScale, gsd_from_altitude
-from pipeline import process_frame
-from risk_overlay import fractions, render_risk, risk_layers, top_candidates
+from roversafe.ground_scale import GroundScale, gsd_from_altitude
+from roversafe.pipeline import process_frame
+from roversafe.risk_overlay import fractions, render_risk, risk_layers, top_candidates
 
 
 def rocky_scene():

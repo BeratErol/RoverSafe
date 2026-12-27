@@ -11,8 +11,8 @@ import rasterio
 from rasterio.warp import transform
 from scripts.create_start_area_sample import prepare
 from scripts.verify_start_area import verify
-from start_area_cli import run
-from start_site_selection import find_route
+from roversafe.start_area_cli import run
+from roversafe.start_site_selection import find_route
 from scripts.run_demo import run_demo
 
 

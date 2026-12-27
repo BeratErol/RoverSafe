@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import cv2
 import numpy as np
-from potsdam_data import sha256
+from roversafe.potsdam_data import sha256
 from scripts.benchmark_video import benchmark
 
 

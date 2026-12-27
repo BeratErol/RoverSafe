@@ -67,7 +67,7 @@ Klasik yöntem hızlı ve kararlı, ancak ilk 10 karede durgun nehir suyunu düz
 
 Proje bağlamı ERC ve URC'dir: drone, roverın bırakılacağı ve göreve başlayacağı yüzeyi engebeli, kayalık ve kraterli arazide seçer. Bu bağlama en yakın iki açık veri kaynağı kullanıldı.
 
-**Ingenuity Mars helikopteri, 6. uçuş (sol 91).** NASA Mars 2020 ham görüntü yayınındaki (kamu malı) aşağı bakan 640×480 gri navigasyon kamerası kareleri. 106 kare videoya dönüştürüldü (`scripts/download_ingenuity_navcam.py`); sunum için son 6 iniş karesi sabit kuralla çıkarıldı (`scripts/prepare_mars_demo.py`). Kameranın açısal çözünürlüğü 3,6 mrad/piksel, uçuş irtifası 10 m olduğundan görüntü merkezinde yaklaşık 0,036 m/piksel ölçek kullanılır. Klasik akış ve kararlı öneri: 106 karenin 101'inde kare hizalaması başarılı; karelerin %67'sinde onaylı öneri; kamera hareketi çıkarılmış öneri kayması 5,0 px → 2,05 px; 3 onaylı öneri değişimi. Öneriler çoğunlukla taşsız düz kuma düştü. Son karede (iniş sonrası, kamera yere çok yakın) helikopterin kendi gölgesi karenin çoğunu kapladı ve öneri gölgenin içine düştü. Aydınlık zemine göre çok karanlık alanları aday dışı bırakan gölge koruması eklendi (`sky_guard.detect_shadow`); bu karede artık öneri verilmiyor. Gerçek Mars görüntüsünde zemin etiketi olmadığından bu bir doğruluk ölçümü değil, davranış gösterimidir.
+**Ingenuity Mars helikopteri, 6. uçuş (sol 91).** NASA Mars 2020 ham görüntü yayınındaki (kamu malı) aşağı bakan 640×480 gri navigasyon kamerası kareleri. 106 kare videoya dönüştürüldü (`scripts/download_ingenuity_navcam.py`); arayüz videosu için son 6 iniş karesi sabit kuralla çıkarıldı (`scripts/prepare_mars_demo.py`). Kameranın açısal çözünürlüğü 3,6 mrad/piksel, uçuş irtifası 10 m olduğundan görüntü merkezinde yaklaşık 0,036 m/piksel ölçek kullanılır. Klasik akış ve kararlı öneri: 106 karenin 101'inde kare hizalaması başarılı; karelerin %67'sinde onaylı öneri; kamera hareketi çıkarılmış öneri kayması 5,0 px → 2,05 px; 3 onaylı öneri değişimi. Öneriler çoğunlukla taşsız düz kuma düştü. Son karede (iniş sonrası, kamera yere çok yakın) helikopterin kendi gölgesi karenin çoğunu kapladı ve öneri gölgenin içine düştü. Aydınlık zemine göre çok karanlık alanları aday dışı bırakan gölge koruması eklendi (`sky_guard.detect_shadow`); bu karede artık öneri verilmiyor. Gerçek Mars görüntüsünde zemin etiketi olmadığından bu bir doğruluk ölçümü değil, davranış gösterimidir.
 
 **Cinder Lake krater alanı (Arizona).** Apollo döneminden beri gezegen yüzeyi eğitim sahası olarak kullanılan yapay krater alanının USGS İHA türevli DEM'i (doi:10.5066/P13W5FTZ, CC0, yaklaşık 2,1 cm). 4,2 GB'lık dosyanın krater alanını kapsayan 180×180 m'lik bölümü tam çözünürlükte alındı; `scripts/prepare_cinder_lake_mission.py` 40 m'lik pencereyi 5 cm ızgaraya indirger, batıda başlangıç bölgesi ve doğuda çıkışı planlamadan önce sabit oranlarla tanımlar. Veri setinde ortofoto olmadığından karar yalnız yükseklik geometrisine dayanır; görüntü katmanı gölgelendirmedir.
 
@@ -90,21 +90,19 @@ En zor beş pencerede (rastgele seçimin güvenli olma oranı %38–56) de en iy
 
 Husky A200 referans ölçüleri ve proje varsayımı sınırlar (10° eğim, 0,02 m pürüzlülük) değiştirilmedi. Pürüzlülük medyanı yaklaşık 0,003 m'dir; hücrelerin %98,7'si sınırın altındadır. Bu analog saha Mars değildir ve DEM'in fotogrametri hatası ayrıca kalibre edilmedi.
 
-## Kurulum ve teslim kontrolü
+## Kurulum kontrolü
 
-Kaynak paketi veri, model ve sanal ortam içermez. Dosya SHA-256 listesi `RELEASE_MANIFEST.json` içindedir. Yeni bir Python 3.12 sanal ortamı ve kaynak paketinin ayrı açılmış kopyasıyla prova yapılır:
+Kaynak paketi veri, model ve sanal ortam içermez. Dosya SHA-256 listesi `RELEASE_MANIFEST.json` içindedir. Yeni bir Python 3.12 sanal ortamı ve kaynak paketinin ayrı açılmış kopyasıyla kontrol yapılır:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-geospatial-lock.txt -r requirements-surface-lock.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/geospatial-lock.txt -r requirements/surface-lock.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/verify_installation.py --output-dir outputs/install_check
 ```
 
-Kontrol; `pip check`, örnek görüntü, referans roverla 12 senaryolu metrik demo, sentetik video/codec ve otomatik testleri çalıştırır. Ortamın sistem paketlerini kullanmadığı ve açılmış kaynakların SHA-256 eşleşmesi kaydedilir. Bağlam/YOLO bağımlılıkları kurulmadıysa ilgili testler açıkça atlanır; tüm modeller temiz ortamda sınanmış sayılmaz. Geliştirme ortamındaki tam test kaydı ayrıca tutulur. Kilitli paketlerin indirilmesi internet gerektirir; kurulum sonrası sentetik demo veri/model indirmez.
+Kontrol; `pip check`, örnek görüntü, referans roverla 12 senaryolu metrik demo, sentetik video/codec ve otomatik testleri çalıştırır. Ortamın sistem paketlerini kullanmadığı ve açılmış kaynakların SHA-256 eşleşmesi kaydedilir. Bağlam/YOLO bağımlılıkları kurulmadıysa ilgili testler açıkça atlanır; tüm modeller temiz ortamda sınanmış sayılmaz. Kilitli paketlerin indirilmesi internet gerektirir; kurulum sonrası sentetik demo veri/model indirmez.
 
-Prova sonucunda paket tutarlılığı, örnek görüntü, 12 senaryolu referans rover demosu ve video/codec kontrolü geçti. Yeni ortamda 148 test geçti; Torch (3) ve bağlam modeli (4) bağımlılıkları kurulmadığından 7 isteğe bağlı test atlandı. Geliştirme ortamında 155 testin tamamı atlanmadan geçti. Açılmış kaynak paketinin dosya özetleri eşleşti; sistem paketleri kullanılmadı. Bu prova tam model ortamının temiz kurulum testi olarak sunulmaz.
-
-Son kanıtlar `outputs/delivery_2026-12/report.html` içinde birleştirilir; kurulum logları, video raporu, mesafe deneyi ve model testleri ayrı kaynak kayıtlarına bağlıdır.
+Otomatik testler 180 adettir ve geliştirme ortamında tamamı geçer. Örnek görüntüler, model veya isteğe bağlı kütüphaneler yoksa bunlara bağlı testler atlanır.
 
 ## Açık sınırlar
 

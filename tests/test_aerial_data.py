@@ -2,7 +2,7 @@
 
 import importlib.util
 import unittest
-from agt_cv_data import decode_annotation
+from roversafe.agt_cv_data import decode_annotation
 import numpy as np
 
 

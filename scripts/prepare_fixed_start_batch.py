@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from start_area_batch import load_protocol
-from start_area_cli import input_paths
-from mission_constraints import MissionConfig
-from potsdam_data import sha256
+from roversafe.start_area_batch import load_protocol
+from roversafe.start_area_cli import input_paths
+from roversafe.mission_constraints import MissionConfig
+from roversafe.potsdam_data import sha256
 from scripts.manifest_inputs import absolute_inputs
 
 

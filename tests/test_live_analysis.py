@@ -7,10 +7,10 @@ import unittest
 import cv2
 import numpy as np
 
-from landing_score import ScoringConfig
-from live_analysis import LiveAnalyzer, iterate_video
-from obstacle_detection import Obstacle, ObstacleConfig, ObstacleResult
-from pipeline import process_frame
+from roversafe.landing_score import ScoringConfig
+from roversafe.live_analysis import LiveAnalyzer, iterate_video
+from roversafe.obstacle_detection import Obstacle, ObstacleConfig, ObstacleResult
+from roversafe.pipeline import process_frame
 
 
 def scene():

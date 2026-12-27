@@ -26,7 +26,7 @@ Yer verisindeki başarı hava görüntüsüne taşınmış kabul edilmez. Bu eks
 Bağlam özellikleri için [PyTorch ResNet18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) sınıflandırma ağırlıkları dondurulmuş katmanlarda kullanılır. Bu, hazır bir rover geçilebilirlik modeli değildir. Ağırlık ve veri dosyaları kaynak paketine dahil değildir.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-context.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/context.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/download_context_encoder.py
 .\.venv\Scripts\python.exe scripts/download_rugd_sample.py --split-config configs/rugd_training_protocol.json --output-dir data/datasets/rugd_split
 .\.venv\Scripts\python.exe scripts/download_rugd_sample.py --sequences trail-13 trail-15 --frames-per-sequence 8 --output-dir data/datasets/rugd_fresh_context
@@ -44,12 +44,10 @@ Gerçek yer görüntüsünde örnek analiz:
 
 Görsel olarak uygun aday bulunmaması geçerli sonuçtur. Bu komut yükseklik/ölçek olmadan metre tabanlı Husky uygunluğu iddia etmez.
 
-Kritik durumun dosya özetleri ve metriklerle kontrolü:
+Model kaydının dosya özetleri ve metriklerle kontrolü:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/assess_readiness.py --output-dir outputs/critical_completion_aerial
 ```
 
 Komut yeni birleşik hava modelini değerlendirir. Doğrulama/test dosya özetleri veya kalite koşulları uyuşmazsa çıkış kodu 1 döndürür. Yalnız referans ve veri üzerinden yazılım doğrulaması raporlanır; fiziksel saha testi ve yarışma onayı false kalır. İlk hava modellerinin başarısız kayıtları ayrıca korunur.
-
-Yerel görsel kayıtlar: `outputs/context_ground_review/report.html`, `outputs/husky_checked_demo/routing/report.html`, `outputs/critical_completion_aerial/report.html`.

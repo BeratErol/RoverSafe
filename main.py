@@ -6,22 +6,22 @@ from pathlib import Path
 
 import cv2
 
-from pipeline import process_image_file
-from landing_score import ScoringConfig
-from obstacle_detection import ObstacleConfig, ObstacleDetectionError
-from segmentation import SegmentationConfig
-from terrain_analysis import TerrainConfig
-from configuration import cli_defaults
-from surface_classification import SurfaceConfig
+from roversafe.pipeline import process_image_file
+from roversafe.landing_score import ScoringConfig
+from roversafe.obstacle_detection import ObstacleConfig, ObstacleDetectionError
+from roversafe.segmentation import SegmentationConfig
+from roversafe.terrain_analysis import TerrainConfig
+from roversafe.configuration import cli_defaults
+from roversafe.surface_classification import SurfaceConfig
 
 
 def main() -> int:
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == 'start-batch':
-        from start_area_batch import main as start_batch_main
+        from roversafe.start_area_batch import main as start_batch_main
         return start_batch_main(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == 'start-area':
-        from start_area_cli import main as start_area_main
+        from roversafe.start_area_cli import main as start_area_main
         return start_area_main(sys.argv[2:])
     parser = argparse.ArgumentParser(description="RoverSafe görsel aday alan analizi; metre tabanlı mod için start-area kullanın")
     parser.add_argument("image", type=Path, help="İşlenecek görüntünün yolu")
@@ -131,7 +131,7 @@ def main() -> int:
         obstacle_config = ObstacleConfig(**obstacle_options) if args.obstacles else None
         surface_config = SurfaceConfig(**surface_options) if args.surface else None
         if args.video:
-            from video import process_video
+            from roversafe.video import process_video
             summary = process_video(args.image, args.output_dir, stride=args.stride, max_frames=args.max_frames,
                                     options={"filter_type": args.filter, "kernel_size": args.kernel_size,
                                              "use_clahe": args.clahe, "terrain_config": terrain_config,

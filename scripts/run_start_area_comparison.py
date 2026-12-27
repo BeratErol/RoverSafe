@@ -16,7 +16,7 @@ import cv2
 import numpy as np
 import rasterio
 from scripts.prepare_start_area_demo import prepare
-from start_area_cli import run
+from roversafe.start_area_cli import run
 
 
 def ratio(a, b):

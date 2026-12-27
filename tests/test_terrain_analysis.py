@@ -8,9 +8,9 @@ import unittest
 
 import numpy as np
 
-from pipeline import process_image_file
-from terrain_analysis import TerrainConfig, analyze_terrain
-from visualization import save_image
+from roversafe.pipeline import process_image_file
+from roversafe.terrain_analysis import TerrainConfig, analyze_terrain
+from roversafe.visualization import save_image
 
 
 class TerrainAnalysisTests(unittest.TestCase):

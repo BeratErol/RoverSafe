@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
 from PIL import Image
-from evaluation import load_manifest, read_labels
+from roversafe.evaluation import load_manifest, read_labels
 
 
 def audit(path):

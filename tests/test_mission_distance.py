@@ -2,10 +2,10 @@
 
 import unittest
 import numpy as np
-from elevation_analysis import analyze_elevation
-from mission_constraints import MissionConfig
-from rover_profile import RoverProfile
-from start_site_selection import select_start_site
+from roversafe.elevation_analysis import analyze_elevation
+from roversafe.mission_constraints import MissionConfig
+from roversafe.rover_profile import RoverProfile
+from roversafe.start_site_selection import select_start_site
 
 
 class MissionDistanceTests(unittest.TestCase):

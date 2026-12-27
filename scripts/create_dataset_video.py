@@ -9,7 +9,7 @@ import cv2
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from preprocessing import read_image
+from roversafe.preprocessing import read_image
 
 
 def main():

@@ -7,9 +7,9 @@ import unittest
 import cv2
 import numpy as np
 
-from pipeline import process_image_file
-from preprocessing import preprocess_image, read_image
-from visualization import save_image
+from roversafe.pipeline import process_image_file
+from roversafe.preprocessing import preprocess_image, read_image
+from roversafe.visualization import save_image
 
 
 class PreprocessingTests(unittest.TestCase):

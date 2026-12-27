@@ -1,0 +1,4 @@
+# Sunum arayüzü (demo_app.py) için.
+-r surface.txt
+-r geospatial.txt
+streamlit>=1.50,<2

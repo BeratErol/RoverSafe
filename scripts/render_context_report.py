@@ -9,8 +9,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
 from PIL import Image
-from potsdam_data import sha256
-from surface_classification import SurfaceConfig,SurfacePredictor
+from roversafe.potsdam_data import sha256
+from roversafe.surface_classification import SurfaceConfig,SurfacePredictor
 from scripts.train_potsdam_surface import metric_counts,metrics
 
 

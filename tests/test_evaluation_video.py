@@ -10,15 +10,15 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from configuration import parse_config, cli_defaults
-from experiments import run_experiments
-from evaluation import aggregate, evaluate_result, load_manifest
-from landing_score import ScoringConfig
-from pipeline import process_frame
-from segmentation import SegmentationConfig
-from terrain_analysis import TerrainConfig
-from video import process_video
-from visualization import save_image
+from roversafe.configuration import parse_config, cli_defaults
+from roversafe.experiments import run_experiments
+from roversafe.evaluation import aggregate, evaluate_result, load_manifest
+from roversafe.landing_score import ScoringConfig
+from roversafe.pipeline import process_frame
+from roversafe.segmentation import SegmentationConfig
+from roversafe.terrain_analysis import TerrainConfig
+from roversafe.video import process_video
+from roversafe.visualization import save_image
 from PIL import Image
 
 
@@ -68,7 +68,7 @@ class EvaluationTests(unittest.TestCase):
                                  {"id": "b", "scene_id": "scene", "split": "test", "image": "image", "mask": "mask"}],
                     "class_policy": POLICY}
             path.write_text(json.dumps(data))
-            with patch("evaluation.ROOT", root):
+            with patch("roversafe.evaluation.ROOT", root):
                 with self.assertRaisesRegex(ValueError, "sızıntısı"):
                     load_manifest(path)
                 data["samples"][1]["split"] = "development"
@@ -108,7 +108,7 @@ class EvaluationTests(unittest.TestCase):
             definitions.write_text(json.dumps([{"name": "fixture", "config": {
                 "terrain": {"window_size": 3}, "segmentation": {"min_area": 1, "rover_width": 3,
                 "rover_height": 3, "safety_margin": 0}, "scoring": {}}}]))
-            with patch("evaluation.ROOT", root), patch("experiments.ROOT", root):
+            with patch("roversafe.evaluation.ROOT", root), patch("roversafe.experiments.ROOT", root):
                 report = run_experiments(manifest, definitions, root / "results", skip_yolo=True)
             self.assertEqual(report["methods"]["fixture"]["iou"], 1)
             self.assertEqual(json.loads((root / "results/run_status.json").read_text())["status"], "completed")
@@ -147,7 +147,7 @@ class VideoTests(unittest.TestCase):
             root = Path(directory)
             source = root / "input.avi"
             self.create_video(source)
-            with patch("video.process_frame", side_effect=ValueError("fixture failure")):
+            with patch("roversafe.video.process_frame", side_effect=ValueError("fixture failure")):
                 with self.assertRaisesRegex(ValueError, "fixture failure"):
                     process_video(source, root / "output", options=OPTIONS)
             self.assertFalse((root / "output/annotated.avi").exists())

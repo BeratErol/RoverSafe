@@ -21,7 +21,7 @@ from rasterio.windows import from_bounds
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from rover_profile import RoverProfile  # noqa: E402
+from roversafe.rover_profile import RoverProfile  # noqa: E402
 
 
 def hillshade(z, resolution, azimuth=315.0, altitude=45.0):

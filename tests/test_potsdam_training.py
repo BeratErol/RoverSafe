@@ -9,12 +9,12 @@ from unittest.mock import patch
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
-from potsdam_data import build_protocol,decode_labels,iter_patches,tile_names,windows
+from roversafe.potsdam_data import build_protocol,decode_labels,iter_patches,tile_names,windows
 if importlib.util.find_spec('sklearn') is None or importlib.util.find_spec('joblib') is None:
-    raise unittest.SkipTest('Hedef model eğitimi için requirements-surface.txt gerekli.')
+    raise unittest.SkipTest('Hedef model eğitimi için requirements/surface.txt gerekli.')
 from scripts.train_potsdam_surface import train,select_threshold,evaluate_test,metric_counts,metrics
 from scripts.create_native_start_manifest import create
-from potsdam_data import sha256
+from roversafe.potsdam_data import sha256
 
 
 class PotsdamTrainingTests(unittest.TestCase):

@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from competition_context import CompetitionContext,assess_context
-from mission_constraints import MissionConfig
-from potsdam_data import sha256
-from rover_profile import RoverProfile
+from roversafe.competition_context import CompetitionContext,assess_context
+from roversafe.mission_constraints import MissionConfig
+from roversafe.potsdam_data import sha256
+from roversafe.rover_profile import RoverProfile
 
 
 def model_check(folder, expected_viewpoint=None):

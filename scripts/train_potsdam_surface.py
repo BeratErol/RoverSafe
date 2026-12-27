@@ -11,8 +11,8 @@ import joblib
 import numpy as np
 import sklearn
 from sklearn.ensemble import ExtraTreesClassifier
-from potsdam_data import PALETTE, build_protocol, iter_patches, sha256
-from surface_classification import FEATURE_VERSION, FEATURE_COUNTS, FEATURE_BORDERS, SurfaceConfig, SurfacePredictor, feature_grid
+from roversafe.potsdam_data import PALETTE, build_protocol, iter_patches, sha256
+from roversafe.surface_classification import FEATURE_VERSION, FEATURE_COUNTS, FEATURE_BORDERS, SurfaceConfig, SurfacePredictor, feature_grid
 
 
 def metric_counts(score, binary, threshold):
@@ -76,7 +76,7 @@ def train(protocol, output, *, feature_version=FEATURE_VERSION, samples_per_clas
                 'max_samples_per_class_per_patch':per_class,'positive_class':'impervious surfaces; not physical safety',
                 'seconds':perf_counter()-start,
                 'code_sha256':{name:sha256(Path(__file__).resolve().parents[1]/name) for name in
-                               ('potsdam_data.py','surface_classification.py','scripts/train_potsdam_surface.py')}}
+                               ('roversafe/potsdam_data.py','roversafe/surface_classification.py','scripts/train_potsdam_surface.py')}}
     output.with_suffix('.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
     return metadata
 

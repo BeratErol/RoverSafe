@@ -8,9 +8,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
 import torch
-from context_features import ContextEncoder
-from dense_surface import make_head,DENSE_VERSION
-from potsdam_data import sha256
+from roversafe.context_features import ContextEncoder
+from roversafe.dense_surface import make_head,DENSE_VERSION
+from roversafe.potsdam_data import sha256
 from scripts.train_dense_aerial import f1_metrics
 from scripts.train_potsdam_surface import metric_counts
 

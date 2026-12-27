@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from potsdam_data import sha256
+from roversafe.potsdam_data import sha256
 from scripts.assess_readiness import model_check
 
 

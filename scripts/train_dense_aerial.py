@@ -8,9 +8,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
 import torch
-from context_features import ContextEncoder
-from dense_surface import make_head,DENSE_VERSION
-from potsdam_data import iter_patches,sha256
+from roversafe.context_features import ContextEncoder
+from roversafe.dense_surface import make_head,DENSE_VERSION
+from roversafe.potsdam_data import iter_patches,sha256
 from scripts.train_potsdam_surface import metric_counts,metrics
 from scripts.improve_surface import choose
 
@@ -123,7 +123,7 @@ def study(protocol,weights,output,epochs=16,resume_cache=False):
                 'parameters':plan,'torch_version':str(torch.__version__)}
     (output/'training.json').write_text(json.dumps(training,indent=2),encoding='utf-8')
     # Son değerlendirme aynı üretim tahmin yolunu kullanır; seçim artık donmuştur.
-    from surface_classification import SurfacePredictor,SurfaceConfig
+    from roversafe.surface_classification import SurfacePredictor,SurfaceConfig
     selection = json.loads((output/'selection.json').read_text(encoding='utf-8'))
     predictor = SurfacePredictor(SurfaceConfig(model_path=selection['selected_model_path'],threshold=selection['threshold'],
         encoder_path=str(weights),expected_viewpoint='aerial'))

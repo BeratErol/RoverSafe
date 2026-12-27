@@ -29,6 +29,6 @@ Potsdam verisinin kaynak atfı ISPRS / BSF Swissphoto'dur. AeroScapes indirme ar
 
 RUGD indirmesi `WilliamBonilla62/RUGD` adlı resmî olmayan Hugging Face aynasının `ee289541664a8346a869ef81eeca93a76f557120` revizyonunu kullanır. Dosya özetleri ve RGB etiket paleti kaydedilir. Bu veri yer kamerasındandır; drone veya metrik yükseklik verisi değildir. Ayrıntılı deney protokolü [model doğrulama belgesindedir](../docs/MODEL_DOGRULAMA.md).
 
-Potsdam araçları resmî paylaşımın doğrudan arşiv bağlantısını `--archive-url` ile alır. Gerekli bağımlılıklar `requirements-data.txt` içindedir.
+Potsdam araçları resmî paylaşımın doğrudan arşiv bağlantısını `--archive-url` ile alır. Gerekli bağımlılıklar `requirements/data.txt` içindedir.
 
-Görüntüler, videolar ve büyük raster dosyaları `data/datasets/`, `data/images/` ve `data/videos/` altında yerel olarak tutulur. Depoda kaynak bilgileri, manifestler ve sentetik örnek bulunur. Sınıf etiketleri, fiziksel geçilebilirlik ölçümü değildir.
+Görüntüler, videolar ve büyük raster dosyaları `data/datasets/`, `data/images/` ve `data/videos/` altında yerel olarak tutulur. Depoda kaynak bilgileri, manifestler, sentetik örnek ve küçük Mars örnekleri bulunur. Sınıf etiketleri, fiziksel geçilebilirlik ölçümü değildir.

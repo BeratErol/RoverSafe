@@ -1,7 +1,7 @@
 """Arayüzün Dünya ve Potsdam örneklerini indirilen veri setlerinden hazırlar.
 
 Hangi dosyanın hangi kaynaktan geldiği `data/samples/earth/sources.json` ve
-`data/samples/potsdam/sources.json` içinde yazar. Görüntüler depoda ve teslim paketinde yoktur;
+`data/samples/potsdam/sources.json` içinde yazar. Görüntüler depoda yoktur;
 kendi kaynaklarından indirilir (bkz. README, "Veri seti"). Bulunamayan kaynak atlanır ve bildirilir.
 """
 

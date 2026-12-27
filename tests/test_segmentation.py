@@ -8,10 +8,10 @@ import unittest
 
 import numpy as np
 
-from pipeline import process_image_file
-from segmentation import SegmentationConfig, extract_candidates, find_valid_centers
-from terrain_analysis import TerrainConfig, TerrainResult
-from visualization import save_image
+from roversafe.pipeline import process_image_file
+from roversafe.segmentation import SegmentationConfig, extract_candidates, find_valid_centers
+from roversafe.terrain_analysis import TerrainConfig, TerrainResult
+from roversafe.visualization import save_image
 
 
 def terrain_from_mask(mask):

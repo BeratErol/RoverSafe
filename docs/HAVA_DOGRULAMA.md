@@ -40,7 +40,7 @@ Kentsel (Potsdam) ortofoto üzerinde rover başlangıç/rota görevleri, projeni
 Komutlar proje kökünde, yeni çıktı klasörleriyle çalıştırılır. Mevcut seçim/test kaydının üzerine yeniden eğitim yapılmaz. Kaynak veri, model ağırlıkları ve çıktılar Git deposuna dahil değildir.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-context.txt -r requirements-data.txt -r requirements-yolo.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/context.txt -r requirements/data.txt -r requirements/yolo.txt
 .\.venv\Scripts\python.exe scripts/download_context_encoder.py
 ```
 
@@ -70,10 +70,3 @@ Tek görüntüde birleşik model:
 ```
 
 Bu RGB komutu metre tabanlı uygunluk iddia etmez.
-
-Yerel görsel raporlar:
-
-- `outputs/aerial_urban_comparison/report.html`: aynı kentsel testte önceki/yeni model.
-- `outputs/aerial_natural_external/report.html`: ayrı doğal arazi drone test sekansı.
-- `outputs/critical_completion_aerial/report.html`: referans kapsamındaki kalite kontrolleri.
-- `outputs/aerial_completion/report.html`: üç işin ölçümleri, alt raporlar ve açık sınırlar.

@@ -8,11 +8,11 @@ from html import escape
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import rasterio
-from mission_constraints import MissionConfig
+from roversafe.mission_constraints import MissionConfig
 from scripts.create_start_area_sample import prepare
 from scripts.manifest_inputs import absolute_inputs
-from start_area_batch import load_protocol,run_batch
-from potsdam_data import sha256
+from roversafe.start_area_batch import load_protocol,run_batch
+from roversafe.potsdam_data import sha256
 
 
 def write_distance_report(summary,output):

@@ -12,11 +12,11 @@ import numpy as np
 import rasterio
 from rasterio.windows import Window
 from scipy.ndimage import distance_transform_edt
-from elevation_analysis import analyze_elevation
-from rover_profile import RoverProfile
-from mission_constraints import MissionConfig
-from start_site_selection import select_start_site
-from potsdam_data import tile_names
+from roversafe.elevation_analysis import analyze_elevation
+from roversafe.rover_profile import RoverProfile
+from roversafe.mission_constraints import MissionConfig
+from roversafe.start_site_selection import select_start_site
+from roversafe.potsdam_data import tile_names
 
 
 def prepare(root, destination, crop, tile='2_10'):

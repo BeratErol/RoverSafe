@@ -8,15 +8,15 @@ import importlib.util
 from unittest.mock import patch
 import numpy as np
 from PIL import Image
-from competition_context import CompetitionContext,assess_context
-from mission_constraints import MissionConfig
-from rover_profile import RoverProfile
-from surface_classification import MULTISCALE_VERSION,feature_grid,SurfaceConfig,SurfacePredictor
+from roversafe.competition_context import CompetitionContext,assess_context
+from roversafe.mission_constraints import MissionConfig
+from roversafe.rover_profile import RoverProfile
+from roversafe.surface_classification import MULTISCALE_VERSION,feature_grid,SurfaceConfig,SurfacePredictor
 from scripts.run_demo import run_demo
 from scripts.improve_surface import choose
-from rugd_data import load_manifest
-from potsdam_data import sha256
-from configuration import cli_defaults
+from roversafe.rugd_data import load_manifest
+from roversafe.potsdam_data import sha256
+from roversafe.configuration import cli_defaults
 from scripts.assess_readiness import model_check
 from scripts.export_context_config import export
 from scripts.repurpose_development_manifest import repurpose
@@ -67,7 +67,7 @@ class CriticalCompletionTests(unittest.TestCase):
     def test_context_training_freezes_selection_before_test(self):
         from types import SimpleNamespace
         from scripts.train_context_surface import study
-        from rugd_data import iter_samples
+        from roversafe.rugd_data import iter_samples
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             records = []
@@ -108,7 +108,7 @@ class CriticalCompletionTests(unittest.TestCase):
     def test_context_encoder_checks_hash_and_feature_shape(self):
         import torch
         from torchvision.models import resnet18
-        from context_features import ContextEncoder
+        from roversafe.context_features import ContextEncoder
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'encoder.pth'
             torch.manual_seed(42)

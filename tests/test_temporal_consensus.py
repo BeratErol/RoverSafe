@@ -9,7 +9,7 @@ import unittest
 import cv2
 import numpy as np
 
-from temporal_consensus import ConsensusConfig, TemporalConsensus
+from roversafe.temporal_consensus import ConsensusConfig, TemporalConsensus
 
 
 def textured_scene(seed=3, size=(600, 800)):
@@ -77,10 +77,10 @@ class TemporalConsensusTests(unittest.TestCase):
             ConsensusConfig(match_radius_px=-1)
 
     def test_video_records_consensus_per_frame_and_summary(self):
-        from landing_score import ScoringConfig
-        from segmentation import SegmentationConfig
-        from terrain_analysis import TerrainConfig
-        from video import process_video
+        from roversafe.landing_score import ScoringConfig
+        from roversafe.segmentation import SegmentationConfig
+        from roversafe.terrain_analysis import TerrainConfig
+        from roversafe.video import process_video
         options = {"terrain_config": TerrainConfig(window_size=3),
                    "segmentation_config": SegmentationConfig(min_area=1, opening_size=1, rover_width=3,
                                                              rover_height=3, safety_margin=0),

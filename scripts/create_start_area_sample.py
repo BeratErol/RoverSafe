@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
-from rover_profile import RoverProfile
+from roversafe.rover_profile import RoverProfile
 
 
 SCENARIOS = {

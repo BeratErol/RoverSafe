@@ -9,8 +9,8 @@ import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 from scripts.prepare_potsdam_missions import prepare
-from potsdam_data import sha256
-from start_area_batch import load_protocol
+from roversafe.potsdam_data import sha256
+from roversafe.start_area_batch import load_protocol
 
 
 class PotsdamMissionTests(unittest.TestCase):

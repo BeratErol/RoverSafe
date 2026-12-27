@@ -18,7 +18,7 @@ spec.loader.exec_module(module)
 
 class AnalogMissionTests(unittest.TestCase):
     def test_crater_dem_mission_selects_flat_start_outside_crater(self):
-        from start_area_cli import run
+        from roversafe.start_area_cli import run
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             n = 600

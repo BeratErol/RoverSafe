@@ -57,7 +57,7 @@ Sonuçlar `outputs/demo/` klasörüne kaydedilir.
 Metre tabanlı örnek için (model veya veri indirmeden):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/geospatial.txt
 .\.venv\Scripts\python.exe scripts/create_start_area_sample.py --output-dir outputs/sample_inputs
 .\.venv\Scripts\python.exe main.py start-area --manifest outputs/sample_inputs/manifest.json --output-dir outputs/sample_result
 ```
@@ -75,7 +75,7 @@ Görsel rapor `outputs/complete_demo/routing/report.html` yolundadır.
 Sunum arayüzü:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/app.txt
 .\.venv\Scripts\python.exe -m streamlit run demo_app.py
 ```
 
@@ -98,7 +98,7 @@ Mars videosu ve Mars tonlu Cinder Lake görüntüleri yeni bir veri seti değild
 Arayüzün bütün örneklerini hazırlamak için (internet gerekir):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt -r requirements-context.txt -r requirements-yolo.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/app.txt -r requirements/context.txt -r requirements/yolo.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
 .\.venv\Scripts\python.exe scripts/download_cinder_lake.py
 .\.venv\Scripts\python.exe scripts/prepare_mars_demo.py
@@ -115,19 +115,22 @@ Arayüzün bütün örneklerini hazırlamak için (internet gerekir):
 
 ### Proje yapısı
 
-| Klasör | İçerik |
+| Dosya veya klasör | İçerik |
 | --- | --- |
+| `main.py` | Komut satırı girişi |
+| `demo_app.py` | Sunum arayüzü |
+| `roversafe/` | Projenin bütün işlem modülleri, ana akış `pipeline.py` |
 | `configs/` | İşlem ve deney ayarları |
 | `data/` | Örnek görüntü, veri kaynakları ve manifestler |
 | `models/` | Model açıklamaları ve eğitim kayıtları |
 | `scripts/` | Veri hazırlama, eğitim ve deney araçları |
 | `tests/` | Otomatik testler |
+| `requirements/` | İsteğe bağlı bölümlerin kütüphane listeleri (temel liste `requirements.txt`) |
 | `outputs/` | Çalıştırma çıktıları |
 
 ### Dokümantasyon
 
 - [Kullanım ve çalışma seçenekleri](docs/KULLANIM.md)
-- [Geliştirme planı ve tamamlanma ölçütleri](docs/GELISTIRME_PLANI.md)
 - [Açık rover projeleri ve tasarım kararları](docs/ARASTIRMA_VE_TASARIM.md)
 - [Veri kaynakları](data/SOURCES.md)
 - [Modeller](models/README.md)
@@ -136,8 +139,7 @@ Arayüzün bütün örneklerini hazırlamak için (internet gerekir):
 - [Model doğrulama ve deney sonuçları](docs/MODEL_DOGRULAMA.md)
 - [Yarışma kapsamı ve referans rover](docs/YARISMA_UYUMU.md)
 - [Hava modeli ve gerçek veriyle uçtan uca doğrulama](docs/HAVA_DOGRULAMA.md)
-- [Sonuç raporu, performans ve teslim kontrolü](docs/SONUC_RAPORU.md)
-- [Sunum metni ve demo akışı](docs/SUNUM.md)
+- [Sonuç raporu ve performans ölçümleri](docs/SONUC_RAPORU.md)
 - [Kod rehberi: hangi dosya ne yapar](docs/KOD_REHBERI.md)
 
 Veri setleri, model ağırlıkları ve üretilen çıktılar depoya eklenmez.
@@ -199,7 +201,7 @@ Results are saved to `outputs/demo/`.
 Run the metric example without downloading models or datasets:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/geospatial.txt
 .\.venv\Scripts\python.exe scripts/create_start_area_sample.py --output-dir outputs/sample_inputs
 .\.venv\Scripts\python.exe main.py start-area --manifest outputs/sample_inputs/manifest.json --output-dir outputs/sample_result
 ```
@@ -217,7 +219,7 @@ The visual report is saved to `outputs/complete_demo/routing/report.html`.
 Demo interface:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/app.txt
 .\.venv\Scripts\python.exe -m streamlit run demo_app.py
 ```
 
@@ -240,7 +242,7 @@ The Mars video and the Mars-tinted Cinder Lake images are not a new dataset. `sc
 To prepare every sample of the demo (requires internet access):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt -r requirements-context.txt -r requirements-yolo.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/app.txt -r requirements/context.txt -r requirements/yolo.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/download_ingenuity_navcam.py --sol 91
 .\.venv\Scripts\python.exe scripts/download_cinder_lake.py
 .\.venv\Scripts\python.exe scripts/prepare_mars_demo.py
@@ -257,19 +259,22 @@ Replace `<ISPRS>` with the download link of the Potsdam archive from the ISPRS p
 
 ### Project structure
 
-| Directory | Contents |
+| File or directory | Contents |
 | --- | --- |
+| `main.py` | Command-line entry point |
+| `demo_app.py` | Demo interface |
+| `roversafe/` | All processing modules; the main flow is `pipeline.py` |
 | `configs/` | Processing and experiment settings |
 | `data/` | Sample image, data sources, and manifests |
 | `models/` | Model descriptions and training metadata |
 | `scripts/` | Data preparation, training, and experiment tools |
 | `tests/` | Automated tests |
+| `requirements/` | Dependency lists for optional parts (the base list is `requirements.txt`) |
 | `outputs/` | Generated outputs |
 
 ### Documentation
 
 - [Usage and options (Turkish)](docs/KULLANIM.md)
-- [Development plan and completion criteria (Turkish)](docs/GELISTIRME_PLANI.md)
 - [Open rover projects and design decisions (Turkish)](docs/ARASTIRMA_VE_TASARIM.md)
 - [Data sources (Turkish)](data/SOURCES.md)
 - [Models (Turkish)](models/README.md)
@@ -278,8 +283,7 @@ Replace `<ISPRS>` with the download link of the Potsdam archive from the ISPRS p
 - [Model validation and experimental results (Turkish)](docs/MODEL_DOGRULAMA.md)
 - [Competition scope and reference rover (Turkish)](docs/YARISMA_UYUMU.md)
 - [Aerial models and real-data end-to-end validation (Turkish)](docs/HAVA_DOGRULAMA.md)
-- [Results, performance and delivery checks (Turkish)](docs/SONUC_RAPORU.md)
-- [Presentation notes and demo sequence (Turkish)](docs/SUNUM.md)
+- [Results and performance measurements (Turkish)](docs/SONUC_RAPORU.md)
 - [Code guide (Turkish)](docs/KOD_REHBERI.md)
 
 Datasets, model weights, and generated outputs are not included in the repository.

@@ -16,9 +16,9 @@ import numpy as np
 import sklearn
 from sklearn.ensemble import ExtraTreesClassifier
 
-from evaluation import load_manifest, read_labels
-from preprocessing import read_image
-from surface_classification import FEATURE_VERSION, feature_grid
+from roversafe.evaluation import load_manifest, read_labels
+from roversafe.preprocessing import read_image
+from roversafe.surface_classification import FEATURE_VERSION, feature_grid
 
 
 def train(manifest_path, output, per_scene=8, per_class=512):
@@ -75,7 +75,7 @@ def train(manifest_path, output, per_scene=8, per_class=512):
                 "sklearn_version": sklearn.__version__, "parameters": model.get_params(),
                 "training_grid_step": 4,
                 "code_sha256": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                                for name in ("surface_classification.py", "scripts/train_surface.py")},
+                                for name in ("roversafe/surface_classification.py", "scripts/train_surface.py")},
                 "seconds": perf_counter() - start,
                 "score_note": "Uncalibrated class score, not a probability of physical safety."}
     output.with_suffix(".json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")

@@ -29,7 +29,7 @@ Doğrulamada seçilen eşik 0,90'dır. Dış test 16 görüntü içerir. Bilinme
 Potsdam protokolü, kentsel başlangıç modeli ve kodlayıcı önce model eğitim belgesindeki adımlarla hazırlanır. Model ağırlıkları ve büyük veriler Git deposunda bulunmaz. Python 3.12 ortamında:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-context.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/context.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split development
 .\.venv\Scripts\python.exe scripts/prepare_agt_cv.py --split validation
 .\.venv\Scripts\python.exe scripts/train_dense_mixed.py --output-dir outputs/dense_aerial_joint --epochs 30

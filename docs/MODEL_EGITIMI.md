@@ -11,7 +11,7 @@ Bakış açısı aerial veya ground olarak kaydedilir; yer kamerası modeli hava
 Python 3.12 ortamında:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-context.txt -r requirements-data.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/context.txt -r requirements/data.txt
 .\.venv\Scripts\python.exe scripts/download_context_encoder.py
 .\.venv\Scripts\python.exe scripts/prepare_aerial_protocol.py
 .\.venv\Scripts\python.exe scripts/train_dense_aerial.py --protocol outputs/dense_expanded_protocol.json --output-dir outputs/dense_aerial_full --epochs 24
@@ -28,7 +28,7 @@ Geliştirme verisiyle eğitim yapılır; model/eşik yalnız doğrulamada seçil
 .\.venv\Scripts\python.exe scripts/compare_aerial_models.py --protocol outputs/dense_expanded_protocol.json --baseline outputs/context_aerial/selection.json --improved outputs/dense_aerial_full/selection.json --output-dir outputs/aerial_urban_comparison
 ```
 
-Her modelin kendi selection.json dosyası gerekir; karşılaştırıcı kayıtlı model özeti ve eşiğini kullanır. Birleşik doğal arazi modeli ve dış test araçları bu paketin parçası değildir.
+Her modelin kendi selection.json dosyası gerekir; karşılaştırıcı kayıtlı model özeti ve eşiğini kullanır. Kentsel ve doğal arazi verisiyle birleşik model `scripts/train_dense_mixed.py` ile eğitilir, `scripts/freeze_aerial_selection.py` ile dondurulur ve `scripts/evaluate_aerial_external.py` ile ayrı test sekansında ölçülür. Arayüz bu birleşik modeli kullanır. Ağırlık dosyaları depoda bulunmaz.
 
 ## Kaydedilmiş kentsel deney
 

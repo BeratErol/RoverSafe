@@ -9,9 +9,9 @@ import cv2
 import joblib
 import numpy as np
 from sklearn.ensemble import ExtraTreesClassifier
-from potsdam_data import sha256
-from rugd_data import load_manifest, iter_samples
-from surface_classification import FEATURE_VERSION,MULTISCALE_VERSION,FEATURE_COUNTS,feature_grid,SurfaceConfig,SurfacePredictor
+from roversafe.potsdam_data import sha256
+from roversafe.rugd_data import load_manifest, iter_samples
+from roversafe.surface_classification import FEATURE_VERSION,MULTISCALE_VERSION,FEATURE_COUNTS,feature_grid,SurfaceConfig,SurfacePredictor
 from scripts.train_potsdam_surface import metric_counts,metrics
 from scripts.improve_surface import choose
 

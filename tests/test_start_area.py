@@ -7,12 +7,12 @@ import unittest
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
-from elevation_analysis import analyze_elevation
-from geospatial_io import load_manifest
-from mission_constraints import MissionConfig
-from rover_profile import RoverProfile
-from start_site_selection import select_start_site
-from start_area_cli import run
+from roversafe.elevation_analysis import analyze_elevation
+from roversafe.geospatial_io import load_manifest
+from roversafe.mission_constraints import MissionConfig
+from roversafe.rover_profile import RoverProfile
+from roversafe.start_site_selection import select_start_site
+from roversafe.start_area_cli import run
 
 
 class StartAreaTests(unittest.TestCase):

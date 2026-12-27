@@ -11,8 +11,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import rasterio
 from rasterio.windows import Window
-from potsdam_data import decode_labels, sha256, tile_names
-from rover_profile import RoverProfile
+from roversafe.potsdam_data import decode_labels, sha256, tile_names
+from roversafe.rover_profile import RoverProfile
 from scripts.create_native_start_manifest import create
 
 

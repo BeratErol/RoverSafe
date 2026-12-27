@@ -8,11 +8,11 @@ import unittest
 
 import numpy as np
 
-from landing_score import ScoringConfig, score_landing
-from pipeline import process_image_file
-from segmentation import SegmentationConfig, extract_candidates
-from terrain_analysis import TerrainConfig, TerrainResult
-from visualization import save_image
+from roversafe.landing_score import ScoringConfig, score_landing
+from roversafe.pipeline import process_image_file
+from roversafe.segmentation import SegmentationConfig, extract_candidates
+from roversafe.terrain_analysis import TerrainConfig, TerrainResult
+from roversafe.visualization import save_image
 
 
 def make_terrain(mask):

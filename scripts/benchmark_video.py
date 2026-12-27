@@ -13,9 +13,9 @@ from time import perf_counter
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
-from configuration import load_config
-from potsdam_data import sha256
-from video import process_video
+from roversafe.configuration import load_config
+from roversafe.potsdam_data import sha256
+from roversafe.video import process_video
 
 
 def prepare_clip(source, destination, width, frames):

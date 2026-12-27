@@ -10,9 +10,9 @@ import cv2
 import joblib
 import numpy as np
 from sklearn.ensemble import ExtraTreesClassifier
-from context_features import ContextEncoder,CONTEXT_VERSION
-from potsdam_data import iter_patches,sha256
-from rugd_data import iter_samples
+from roversafe.context_features import ContextEncoder,CONTEXT_VERSION
+from roversafe.potsdam_data import iter_patches,sha256
+from roversafe.rugd_data import iter_samples
 from scripts.train_potsdam_surface import metric_counts,metrics
 from scripts.improve_surface import choose
 

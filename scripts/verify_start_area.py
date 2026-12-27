@@ -10,7 +10,7 @@ from time import perf_counter
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from scripts.create_start_area_sample import SCENARIOS, prepare
-from start_area_cli import run
+from roversafe.start_area_cli import run
 
 
 def verify(output_dir, *, profile=None, resolution_m=.1):

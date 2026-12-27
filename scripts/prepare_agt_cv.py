@@ -8,8 +8,8 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
-from agt_cv_data import decode_annotation,TARGET,UNKNOWN
-from potsdam_data import sha256
+from roversafe.agt_cv_data import decode_annotation,TARGET,UNKNOWN
+from roversafe.potsdam_data import sha256
 from scripts.download_agt_cv import index_archive,extract_member
 
 SEQUENCES={'development':('20260318_141807',32),'validation':('20260318_142502',16),

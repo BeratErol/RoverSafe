@@ -21,41 +21,13 @@ reports/runs/
 *.mp4
 *.avi
 *.joblib
-
-# Local notes and generated reports
-/CHANGELOG.md
-/PROJE_PLANI.md
-/docs/*
-!/docs/KULLANIM.md
-!/docs/GELISTIRME_PLANI.md
-!/docs/ARASTIRMA_VE_TASARIM.md
-!/docs/YARISMA_UYUMU.md
-!/docs/MODEL_DOGRULAMA.md
-!/docs/HAVA_DOGRULAMA.md
-!/docs/SONUC_RAPORU.md
-!/docs/SUNUM.md
 /reports/*
 !/reports/.gitkeep
-
-# Local report-generation workflow
-/scripts/build_report.py
-/scripts/build_expanded_report.py
-/scripts/run_full_study.py
 
 # Unreviewed annotation drafts
 /data/annotations/manual/
 /data/manifests/manual_visual.json
 
-!/docs/MODEL_EGITIMI.md
-
-!/docs/DOGAL_ARAZI_DOGRULAMA.md
-
-!/docs/KOD_REHBERI.md
-
 # Third-party sample images (prepared with scripts/prepare_demo_samples.py)
 /data/samples/earth/*.png
 /data/samples/potsdam/*.png
-
-# Local copy used only for the presentation, and submission files
-/RoverSafe_Sunum/
-/Teslim/

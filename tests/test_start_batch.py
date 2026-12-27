@@ -11,10 +11,10 @@ import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 from scripts.create_start_area_sample import prepare
-from start_area_batch import load_protocol, run_batch
-from start_area_evaluation import aggregate, evaluate, read_reference
-from start_area_cli import run
-from batch_report import write_html
+from roversafe.start_area_batch import load_protocol, run_batch
+from roversafe.start_area_evaluation import aggregate, evaluate, read_reference
+from roversafe.start_area_cli import run
+from roversafe.batch_report import write_html
 
 
 class StartBatchTests(unittest.TestCase):
@@ -99,7 +99,7 @@ class StartBatchTests(unittest.TestCase):
             def reference(*args):
                 events.append('evaluation')
                 return read_reference(*args)
-            with patch('start_area_batch.run',side_effect=analyze),patch('start_area_batch.read_reference',side_effect=reference):
+            with patch('roversafe.start_area_batch.run',side_effect=analyze),patch('roversafe.start_area_batch.read_reference',side_effect=reference):
                 summary = run_batch(self.protocol(root,[self.case(manifest)]),root/'out')
             self.assertEqual(events,['inference','evaluation'])
             metrics = summary['results'][0]['metrics']
@@ -155,7 +155,7 @@ class StartBatchTests(unittest.TestCase):
             predictor = SimpleNamespace(model_sha256='fixture',predict=lambda image:
                 SimpleNamespace(probability=np.zeros(image.shape[:2],np.float32)))
             cases = [self.case(manifest),self.case(predicted,id='zero_model',method='zero_model')]
-            with patch('start_area_perception.SurfacePredictor',return_value=predictor):
+            with patch('roversafe.start_area_perception.SurfacePredictor',return_value=predictor):
                 summary = run_batch(self.protocol(root,cases),root/'out')
             self.assertTrue(summary['completed'])
             self.assertTrue(summary['pairs'][0]['missed_reference_proposal'])

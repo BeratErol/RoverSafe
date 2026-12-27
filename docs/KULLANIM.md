@@ -5,7 +5,7 @@ Komutlar proje kökünden çalıştırılır. Örneklerde Windows sanal ortam yo
 ## Sunum arayüzü
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/app.txt
 .\.venv\Scripts\python.exe -m streamlit run demo_app.py
 ```
 
@@ -27,9 +27,9 @@ Arayüz verisi bir kez hazırlanır (internet gerekir):
 
 `prepare_demo_samples.py`, Dünya ve Potsdam örneklerini `data/datasets/` altına indirilmiş veri setlerinden keser; bağlantılar ve indirme adımları [README](../README.md) içindeki "Veri seti" bölümündedir.
 
-**Ölçek ve bırakma payı.** Örneklerin metre/piksel ölçeği `data/samples/mars/sources.json` ve video JSON'unda kayıtlıdır (Ingenuity ≈ 0,036; Cinder Lake 0,084). Ölçek biliniyorsa rover (0,99 × 0,67 m), 0,20 m güvenlik payı ve sabit 1 m bırakma hatası payı piksele çevrilir (`ground_scale.py`). Yüklenen görüntüde ölçek elle girilir; bilinmiyorsa varsayılan piksel boyutu kullanılır.
+**Ölçek ve bırakma payı.** Örneklerin metre/piksel ölçeği `data/samples/mars/sources.json` ve video JSON'unda kayıtlıdır (Ingenuity ≈ 0,036; Cinder Lake 0,084). Ölçek biliniyorsa rover (0,99 × 0,67 m), 0,20 m güvenlik payı ve sabit 1 m bırakma hatası payı piksele çevrilir (`roversafe/ground_scale.py`). Yüklenen görüntüde ölçek elle girilir; bilinmiyorsa varsayılan piksel boyutu kullanılır.
 
-**Risk katmanı ve ilk 3 aday.** Fotoğraf sonucunda elenen alanlar renklidir: kırmızı pürüzlü/kenarlı (kaya, krater kenarı), mor gölge/gökyüzü, turuncu tespit edilen nesne, sarı düz ama dar alan. Numaralı kutular birbirinin bırakma alanıyla çakışmayan en iyi 3 adaydır (`risk_overlay.py`).
+**Risk katmanı ve ilk 3 aday.** Fotoğraf sonucunda elenen alanlar renklidir: kırmızı pürüzlü/kenarlı (kaya, krater kenarı), mor gölge/gökyüzü, turuncu tespit edilen nesne, sarı düz ama dar alan. Numaralı kutular birbirinin bırakma alanıyla çakışmayan en iyi 3 adaydır (`roversafe/risk_overlay.py`).
 
 **Doğruluk kontrolü.** Fotoğraf bölümünün altındaki panel, aşağıdaki komutun sonucunu gösterir:
 
@@ -69,9 +69,9 @@ JSON ayar dosyasıyla çalıştırma:
 
 Her kare bağımsız puanlanır; buna ek olarak kararlı öneri hesaplanır. Ardışık kareler ORB öznitelikleri ve RANSAC homografisiyle hizalanır, önceki öneri yeni kareye taşınır. Öneri en az 3 karede aynı yerde desteklenirse `confirmed` olur; tek karelik sıçramalar onaylı öneriyi değiştirmez, 2 kareden uzun desteksizlik veya hizalama kaybı onayı düşürür. Dejenere hizalamalar (`implausible_motion`) kullanılmaz. `frames.jsonl` her kare için `consensus` kaydını, `video_summary.json` ise `temporal_consensus` özetini (onaylı kare oranı, öneri değişimi, kamera hareketi çıkarılmış ham/kararlı öneri kayması) içerir. Bu görüntü düzleminde kararlılaştırmadır; dünya koordinatında takip veya SLAM değildir.
 
-Uygulama tepeden (nadir) drone görüntüsü için tasarlanmıştır. Eğik çekilmiş karelerde üst kenara bağlı geniş gökyüzü bölgesi aday alanlardan çıkarılır (`sky_guard.py`); kayıt `settings.json` içinde `sky_guard` alanındadır. Bu bir renk/konum kuralıdır, anlamsal model değildir.
+Uygulama tepeden (nadir) drone görüntüsü için tasarlanmıştır. Eğik çekilmiş karelerde üst kenara bağlı geniş gökyüzü bölgesi aday alanlardan çıkarılır (`roversafe/sky_guard.py`); kayıt `settings.json` içinde `sky_guard` alanındadır. Bu bir renk/konum kuralıdır, anlamsal model değildir.
 
-Arayüzün canlı video bölümünde "Oynat ve analiz et" videoyu kendi hızında oynatır ve analizi seçilen sıklıkta (varsayılan saniyede 2) yapar; iki analiz arasında onaylı kutu kamera hareketine göre taşınır (`live_analysis.py`). Çok karanlık gölge alanları da aday dışıdır (`shadow_guard`).
+Arayüzün canlı video bölümünde "Oynat ve analiz et" videoyu kendi hızında oynatır ve analizi seçilen sıklıkta (varsayılan saniyede 2) yapar; iki analiz arasında onaylı kutu kamera hareketine göre taşınır (`roversafe/live_analysis.py`). Çok karanlık gölge alanları da aday dışıdır (`shadow_guard`).
 
 Mars verisi (internet gerekir):
 
@@ -100,7 +100,7 @@ Doğal arazi demo videosu, eğitimde kullanılmayan AGT-CV dış test kaydından
 YOLO bağımlılıklarını ve ağırlığını hazırlayın:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-yolo.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/yolo.txt
 .\.venv\Scripts\python.exe scripts/download_yolo_model.py
 .\.venv\Scripts\python.exe main.py data/images/arazi.jpg --obstacles --output-dir outputs/obstacles
 ```
@@ -110,7 +110,7 @@ Algılanan nesnelerin çevresindeki paylı bölgeler adaylardan çıkarılır.
 ## Yüzey modeli
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-surface.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/surface.txt
 .\.venv\Scripts\python.exe scripts/train_surface.py
 .\.venv\Scripts\python.exe main.py data/images/arazi.jpg --surface --config configs/surface.json --output-dir outputs/surface
 ```
@@ -120,7 +120,7 @@ Eğitimden önce veri indirme araçlarıyla görüntü ve maskeleri hazırlayın
 ## Metre tabanlı başlangıç alanı analizi
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-geospatial.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/geospatial.txt
 .\.venv\Scripts\python.exe main.py start-area --manifest data/mission.json --output-dir outputs/start_area
 ```
 
@@ -294,13 +294,11 @@ Araç Git dosya listesini ve `.gitignore` politikasını kullanır; commit edilm
 
 Kurulum aracı mevcut Python ortamını sınar; temiz kurulum kanıtı için yeni bir sanal ortamda, bağımlılıklar kurulduktan sonra çalıştırılır. Kaynak paketi açılmışsa SHA-256 dosya listesi de denetlenir. Video hız aracı mevcut gerçek kayıt ister; isteğe bağlı model profili olmadan da çalışır. Ayrıntılı kurulum, ölçüm koşulları ve sonuçlar [sonuç raporundadır](SONUC_RAPORU.md).
 
-Yerel bütün kanıtlar hazır olduğunda `scripts/build_delivery_report.py` bunları `outputs/delivery/report.html` içinde birleştirir. `--installation` ve `--tests` kayıt yollarını, `--output-dir` yeni çıktı klasörünü değiştirir. Diğer model, video ve mesafe kayıtlarının varsayılan yolları araç içinde tanımlıdır. Bu derleyici eksik deneyleri çalıştırmaz; eksik dosyada hata verir.
-
 ## Testler
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-surface.txt -r requirements-geospatial.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/surface.txt -r requirements/geospatial.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Bağımlılık sürümlerini sabitlemek için ilgili `requirements-*-lock.txt` dosyaları kullanılabilir. Çalıştırma seçeneklerinin tamamı için `main.py --help` ve `main.py start-area --help` komutlarına bakın.
+Bağımlılık sürümlerini sabitlemek için ilgili `requirements/*-lock.txt` dosyaları kullanılabilir. Çalıştırma seçeneklerinin tamamı için `main.py --help` ve `main.py start-area --help` komutlarına bakın.

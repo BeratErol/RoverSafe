@@ -29,12 +29,12 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from configuration import load_config  # noqa: E402
-from ground_scale import GroundScale  # noqa: E402
-from landing_score import ScoringConfig  # noqa: E402
-from obstacle_detection import ObstacleConfig  # noqa: E402
-from pipeline import process_frame  # noqa: E402
-from risk_overlay import LABELS_TR, COLORS_BGR, fractions, render_risk, risk_layers, top_candidates  # noqa: E402
+from roversafe.configuration import load_config  # noqa: E402
+from roversafe.ground_scale import GroundScale  # noqa: E402
+from roversafe.landing_score import ScoringConfig  # noqa: E402
+from roversafe.obstacle_detection import ObstacleConfig  # noqa: E402
+from roversafe.pipeline import process_frame  # noqa: E402
+from roversafe.risk_overlay import LABELS_TR, COLORS_BGR, fractions, render_risk, risk_layers, top_candidates  # noqa: E402
 
 RUNS = ROOT / "outputs" / "app_runs"
 MARS_VIDEO = Path(os.environ.get("ROVERSAFE_DEMO_VIDEO", ROOT / "data/videos/ingenuity_mars_flight6.avi"))
@@ -129,10 +129,10 @@ def frame_options(profile, use_yolo):
     options = {"scoring_config": ScoringConfig()}
     config = PROFILES[profile]
     if config is not None:
-        from surface_classification import SurfacePredictor
+        from roversafe.surface_classification import SurfacePredictor
         options["surface_predictor"] = SurfacePredictor(load_config(ROOT / config)["surface_config"])
     if use_yolo:
-        from obstacle_detection import YOLOObstacleDetector
+        from roversafe.obstacle_detection import YOLOObstacleDetector
         options["obstacle_detector"] = YOLOObstacleDetector(ObstacleConfig())
     return options
 
@@ -242,7 +242,7 @@ def live_tab(profile, use_yolo, drop_error_m):
 
 
 def play(source, profile, use_yolo, rate, speed, metres_per_pixel=None, drop_error_m=1.0):
-    from live_analysis import LiveAnalyzer, iterate_video
+    from roversafe.live_analysis import LiveAnalyzer, iterate_video
     analyzer = LiveAnalyzer(scaled_options(profile, use_yolo, metres_per_pixel, drop_error_m), analyses_per_second=rate)
     view = st.empty()
     slots = [column.empty() for column in st.columns(4)]

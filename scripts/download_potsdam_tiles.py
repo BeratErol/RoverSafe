@@ -10,7 +10,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rarfile
 from scripts.download_potsdam_sample import RemoteArchive, ArchiveSlice, write_stream
-from potsdam_data import tile_names
+from roversafe.potsdam_data import tile_names
 
 
 def stored_member(remote, outer, name):

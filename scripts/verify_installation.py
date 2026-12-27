@@ -1,4 +1,4 @@
-"""Yeni ortamda paket tutarlılığı, görüntü, video, metrik demo ve test provasını kaydeder."""
+"""Yeni ortamda paket tutarlılığı, görüntü, video, metrik demo ve test sonuçlarını kaydeder."""
 
 import argparse
 import hashlib

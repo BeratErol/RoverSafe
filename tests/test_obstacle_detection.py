@@ -11,12 +11,12 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from obstacle_detection import (
+from roversafe.obstacle_detection import (
     ObstacleConfig, ObstacleDetectionError, YOLOObstacleDetector, boxes_to_mask,
 )
-from pipeline import process_image_file
-from segmentation import SegmentationConfig
-from visualization import save_image
+from roversafe.pipeline import process_image_file
+from roversafe.segmentation import SegmentationConfig
+from roversafe.visualization import save_image
 
 
 class TensorStub:
@@ -88,7 +88,7 @@ class ObstacleDetectionTests(unittest.TestCase):
             model = SimpleNamespace(task="detect", names={4: "person", 9: "car"}, predict=Mock())
             model.predict.return_value = [prediction((32, 40), [[3, 4, 8, 10]], [4], [0.9])]
             factory = Mock(return_value=model)
-            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=factory)}), patch("obstacle_detection.version", return_value="test"):
+            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=factory)}), patch("roversafe.obstacle_detection.version", return_value="test"):
                 detector = YOLOObstacleDetector(ObstacleConfig(model_path=str(path), classes=("person",)))
                 image = np.full((32, 40, 3), (5, 50, 150), dtype=np.uint8)
                 first = detector.detect(image)
@@ -107,7 +107,7 @@ class ObstacleDetectionTests(unittest.TestCase):
             path = Path(directory) / "model.pt"
             path.write_bytes(b"test fixture")
             with patch.dict(sys.modules, {"ultralytics": None}):
-                with self.assertRaisesRegex(ObstacleDetectionError, "requirements-yolo.txt"):
+                with self.assertRaisesRegex(ObstacleDetectionError, "requirements/yolo.txt"):
                     YOLOObstacleDetector(ObstacleConfig(model_path=str(path)))
 
     def test_unsupported_class_and_wrong_result_shape_fail_explicitly(self):
@@ -115,7 +115,7 @@ class ObstacleDetectionTests(unittest.TestCase):
             path = Path(directory) / "model.pt"
             path.write_bytes(b"test fixture")
             model = SimpleNamespace(task="detect", names={0: "person"}, predict=Mock())
-            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=Mock(return_value=model))}), patch("obstacle_detection.version", return_value="test"):
+            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=Mock(return_value=model))}), patch("roversafe.obstacle_detection.version", return_value="test"):
                 with self.assertRaisesRegex(ObstacleDetectionError, "bulunmayan sınıf"):
                     YOLOObstacleDetector(ObstacleConfig(model_path=str(path), classes=("rock",)))
                 detector = YOLOObstacleDetector(ObstacleConfig(model_path=str(path)))
@@ -136,7 +136,7 @@ class ObstacleDetectionTests(unittest.TestCase):
             config = ObstacleConfig(model_path=str(model_path), margin=2)
             model = SimpleNamespace(task="detect", names={0: "person"}, predict=Mock())
             seg = SegmentationConfig(min_area=1, opening_size=3, rover_width=5, rover_height=3, safety_margin=1)
-            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=Mock(return_value=model))}), patch("obstacle_detection.version", return_value="test"):
+            with patch.dict(sys.modules, {"ultralytics": SimpleNamespace(YOLO=Mock(return_value=model))}), patch("roversafe.obstacle_detection.version", return_value="test"):
                 detector = YOLOObstacleDetector(config)
                 for scenario in ("one", "empty", "all"):
                     boxes = [[25, 10, 35, 30]] if scenario == "one" else [[0, 0, 60, 40]] if scenario == "all" else []

@@ -11,10 +11,10 @@ from unittest.mock import patch
 import numpy as np
 from PIL import Image
 
-from configuration import parse_config
-from pipeline import process_frame
-from segmentation import SegmentationConfig
-from surface_classification import SurfaceConfig, SurfacePredictor, SurfaceResult, feature_grid
+from roversafe.configuration import parse_config
+from roversafe.pipeline import process_frame
+from roversafe.segmentation import SegmentationConfig
+from roversafe.surface_classification import SurfaceConfig, SurfacePredictor, SurfaceResult, feature_grid
 
 
 class SurfaceTests(unittest.TestCase):
@@ -80,9 +80,10 @@ class SurfaceTests(unittest.TestCase):
                        for split in ("development", "validation", "test")]
             manifest = root / "manifest.json"
             manifest.write_text(json.dumps({"samples": samples, "class_policy": {"target": [10], "risk": [1], "unknown": [0]}}))
-            with patch("evaluation.ROOT", root), patch("scripts.train_surface.ROOT", root):
+            with patch("roversafe.evaluation.ROOT", root), patch("scripts.train_surface.ROOT", root):
                 # Kod özetleri için gerçek kaynakların küçük test kopyaları.
-                (root / "surface_classification.py").write_text("fixture")
+                (root / "roversafe").mkdir()
+                (root / "roversafe/surface_classification.py").write_text("fixture")
                 (root / "scripts").mkdir()
                 (root / "scripts/train_surface.py").write_text("fixture")
                 result = train(manifest, root / "model.joblib", per_scene=1, per_class=10)

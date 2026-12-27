@@ -1,4 +1,0 @@
-# Sunum arayüzü (demo_app.py) için.
--r requirements-surface.txt
--r requirements-geospatial.txt
-streamlit>=1.50,<2

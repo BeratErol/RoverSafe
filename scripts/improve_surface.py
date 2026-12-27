@@ -8,9 +8,9 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import cv2
 import numpy as np
-from potsdam_data import iter_patches, sha256
+from roversafe.potsdam_data import iter_patches, sha256
 from scripts.train_potsdam_surface import train, metric_counts, metrics
-from surface_classification import MULTISCALE_VERSION, FEATURE_BORDERS, SurfaceConfig, SurfacePredictor
+from roversafe.surface_classification import MULTISCALE_VERSION, FEATURE_BORDERS, SurfaceConfig, SurfacePredictor
 
 
 def choose(rows, precision_floor=.8, recall_floor=.4):
